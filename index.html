@@ -1,0 +1,1430 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wakhtu — Le pointage qui tient compte de votre réalité</title>
+<meta name="description" content="Wakhtu transforme n'importe quelle tablette en pointeuse pour les PME sénégalaises. Pointage en 2 secondes, hors-ligne, heures sup calculées selon la CCNI 2019, récap WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ SPRITE D'ICÔNES ============ -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-logo" viewBox="0 0 32 32">
+    <circle cx="15" cy="17" r="11.5" fill="none" stroke="currentColor" stroke-width="2.4"/>
+    <path d="M15 10.5v7l4.6 2.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="24.5" cy="8" r="3.4" fill="#E4572E"/>
+  </symbol>
+  <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M15.5 5.4a3.2 3.2 0 0 1 0 5.2M17.5 14.9c1.9.6 3 2.2 3 4.6"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/></symbol>
+  <symbol id="i-user-x" viewBox="0 0 24 24"><circle cx="9.5" cy="8" r="3.2"/><path d="M3.5 19.5c0-3 2.4-5 5.4-5 1.2 0 2.3.3 3.2.9"/><path d="M16 15l5 5M21 15l-5 5"/></symbol>
+  <symbol id="i-wallet" viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><path d="M3 10h18M16.5 14.5h2"/><path d="M6 6V5a2 2 0 0 1 2.4-2l8.2 2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 5-2 6-2 6h16s-2-1-2-6"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 8.5l5.5 3.5L10 15.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5L20 6.5"/></symbol>
+  <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.2l2.7 2.8L16.5 9"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-backspace" viewBox="0 0 24 24"><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5.5-6.5z"/><path d="M11.5 9.5l4.5 4.5M16 9.5l-4.5 4.5"/></symbol>
+  <symbol id="i-wifi-off" viewBox="0 0 24 24"><path d="M3 9.5a15 15 0 0 1 5-2.6M14.5 6.6a15 15 0 0 1 6.5 2.9M6.5 13a10 10 0 0 1 4-2M15 11.3a10 10 0 0 1 2.5 1.7M9.5 16.2a4.5 4.5 0 0 1 5 0"/><circle cx="12" cy="19.3" r="1" fill="currentColor"/><path d="M3 3l18 18"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.2"/><rect x="14" y="3" width="7" height="7" rx="1.2"/><rect x="3" y="14" width="7" height="7" rx="1.2"/><path d="M14 14h3v3h-3zM20 14v1M14 20v.5M18.5 18.5H21V21"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M7 3.5h3l1.3 4-2 1.4a12 12 0 0 0 5.8 5.8l1.4-2 4 1.3v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 5 5.7 2 2 0 0 1 7 3.5z"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2"/><path d="M5.8 16c.5-1.4 1.7-2.2 3.2-2.2s2.7.8 3.2 2.2M15 10h4M15 13.5h3"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5L21 20H3z"/><path d="M12 9v5M12 17.2v.3"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v5.5c0 5-3.4 8-8 9.5-4.6-1.5-8-4.5-8-9.5V6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h2M14 7h2M8 11h2M14 11h2M8 15h2M14 15h2M10 21v-3h4v3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2 6"/><path d="M20 5v6h-6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M14 6l4 4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M21 3L10 14M21 3l-7 18-4-7-7-4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="10" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+  <symbol id="i-maximize" viewBox="0 0 24 24"><path d="M9 3H3v6M15 3h6v6M9 21H3v-6M15 21h6v-6"/></symbol>
+  <symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H5a1.5 1.5 0 0 0-1.5 1.5v13A1.5 1.5 0 0 0 5 20h5"/><path d="M15 8l4 4-4 4M9 12h10"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+  <symbol id="i-dot" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.2h6.8L17 8h3a1.4 1.4 0 0 1 1.4 1.4v8.2A1.4 1.4 0 0 1 20 19H4a1.4 1.4 0 0 1-1.4-1.4V9.4A1.4 1.4 0 0 1 4 8z"/><circle cx="12" cy="13.2" r="3.5"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+  <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5v.2h-4v-.2a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3v-4h.2a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3 1.7 1.7 0 0 0 1-1.5V3h4v.2a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.5 1h.2v4h-.2a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-scan" viewBox="0 0 24 24"><path d="M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3"/><circle cx="12" cy="12" r="3.2"/></symbol>
+</svg>
+
+<!-- ==================== LANDING ==================== -->
+<div id="view-landing" class="view active">
+
+  <header class="landing-nav">
+    <a class="brand" href="#top" aria-label="Wakhtu, accueil">
+      <span class="logo-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+      <span class="brand-name">wakhtu<span class="brand-dot">.</span></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigation principale">
+      <a href="#probleme">Le problème</a>
+      <a href="#fonctionnalites">Produit</a>
+      <a href="#comment">Comment ça marche</a>
+      <a href="#tarifs">Tarifs</a>
+      <button class="nav-pitch" data-open-pitch>Pitch 90 s</button>
+    </nav>
+    <div class="nav-actions">
+      <button class="btn btn-terra btn-sm" data-open-app="dashboard">
+        Ouvrir la démo <svg class="icon"><use href="#i-arrow-right"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="hero-grid-lines" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="pulse-dot"></span> Pointage &amp; paie pour les PME sénégalaises</span>
+        <h1>Chaque heure compte.<br><em>Faites-la compter.</em></h1>
+        <p class="lead">Wakhtu transforme une simple tablette en pointeuse. Vos équipes pointent en 2 secondes, les heures sup se calculent au franc près, et vous recevez le récap sur WhatsApp. <strong>Même sans internet. Même sans smartphone.</strong></p>
+        <div class="hero-actions">
+          <button class="btn btn-terra btn-lg" data-open-app="dashboard">
+            Lancer la démo interactive <svg class="icon"><use href="#i-arrow-right"/></svg>
+          </button>
+          <a class="btn btn-ghost-light btn-lg" href="#comment">
+            <svg class="icon"><use href="#i-play"/></svg> Voir comment ça marche
+          </a>
+        </div>
+        <ul class="hero-checks">
+          <li><svg class="icon"><use href="#i-check"/></svg> 0 FCFA de matériel</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> 100 % hors-ligne</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Conforme CCNI 2019</li>
+          <li><svg class="icon"><use href="#i-check"/></svg> Support en wolof</li>
+        </ul>
+
+        <div class="hero-roles">
+          <span class="hero-roles-label">Choisissez votre espace</span>
+          <button class="hero-role" data-open-employee>
+            <span class="hero-role-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+            <span class="hero-role-text"><strong>Salarié</strong><small>Pointer sur le kiosque</small></span>
+            <svg class="icon"><use href="#i-chevron-right"/></svg>
+          </button>
+          <button class="hero-role" data-open-app="dashboard">
+            <span class="hero-role-icon manager"><svg class="icon"><use href="#i-grid"/></svg></span>
+            <span class="hero-role-text"><strong>Direction</strong><small>Piloter l'entreprise</small></span>
+            <svg class="icon"><use href="#i-chevron-right"/></svg>
+          </button>
+        </div>
+        <button class="hero-setup-link" data-open-setup type="button">
+          <svg class="icon"><use href="#i-sparkles"/></svg>
+          Nouveau ? Créez l'espace de votre entreprise en 2 minutes
+          <svg class="icon"><use href="#i-arrow-right"/></svg>
+        </button>
+      </div>
+
+      <div class="hero-visual" aria-hidden="true">
+        <div class="device-wrap">
+          <div class="device">
+            <span class="device-cam"></span>
+            <div class="device-screen">
+              <div class="mini-top">
+                <span class="mini-logo"><svg class="icon"><use href="#i-logo"/></svg></span>
+                <span class="mini-company">Teranga Market · Plateau</span>
+                <span class="mini-offline"><svg class="icon"><use href="#i-wifi-off"/></svg> hors-ligne</span>
+              </div>
+              <div class="mini-time" id="mini-clock">--:--</div>
+              <div class="mini-date" id="mini-date">Heure de Dakar</div>
+              <p class="mini-hint">Pointez votre arrivée</p>
+              <div class="mini-pins"><i></i><i></i><i></i><i class="filled"></i></div>
+              <div class="mini-keypad">
+                <span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span class="soft">C</span><span>0</span><span class="ok">OK</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="float-card float-person">
+            <div class="float-avatar terra">AD</div>
+            <div class="float-person-text">
+              <strong>Awa Diop</strong>
+              <span>a pointé · 08:02</span>
+            </div>
+            <span class="mini-tag ok">À l'heure</span>
+          </div>
+
+          <div class="float-card float-wa">
+            <div class="wa-head">
+              <span class="wa-logo"><svg class="icon"><use href="#i-chat"/></svg></span>
+              <span>Wakhtu · récap 20:00</span>
+            </div>
+            <p><strong>18/22 présents</strong> · 4 retards · 3 absents.</p>
+            <p class="wa-strong">20,5 h d'heures sup → 31 316 FCFA</p>
+            <span class="wa-link">Valider la journée <svg class="icon"><use href="#i-arrow-right"/></svg></span>
+          </div>
+
+          <div class="float-chip float-offline"><svg class="icon"><use href="#i-wifi-off"/></svg> 100 % hors-ligne</div>
+          <div class="float-chip float-secure"><svg class="icon"><use href="#i-shield"/></svg> Données protégées</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="trust-strip">
+        <div class="trust-item"><strong>2 s</strong><span>par pointage</span></div>
+        <div class="trust-item"><strong>0 FCFA</strong><span>de matériel</span></div>
+        <div class="trust-item"><strong>22</strong><span>employés dans la démo</span></div>
+        <div class="trust-item"><strong>3</strong><span>sites connectés</span></div>
+        <div class="trust-item trust-note"><svg class="icon"><use href="#i-sparkles"/></svg> Pensé pour les réalités d'ici</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section problem" id="probleme">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow dark">Le vrai coût du cahier</span>
+        <h2>Un cahier de présence ne dit<br>jamais toute la vérité.</h2>
+        <p class="section-sub">Le pointage ne devrait pas être une question de confiance. Il devrait être une question de preuve — pour le dirigeant comme pour l'employé.</p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card">
+          <span class="problem-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+          <strong class="problem-big">2 à 3 jours</strong>
+          <h3>perdus chaque mois</h3>
+          <p>À recopier des heures dans Excel, rattraper des oublis et refaire des bulletins. Du temps que vous ne passez pas à vendre.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-icon"><svg class="icon"><use href="#i-alert"/></svg></span>
+          <strong class="problem-big">0 preuve</strong>
+          <h3>en cas de litige</h3>
+          <p>« J'étais là à 8 h. » « Non, tu es arrivé à 8 h 40. » Sans horodatage, c'est parole contre parole — et la confiance s'abîme.</p>
+        </article>
+        <article class="problem-card">
+          <span class="problem-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+          <strong class="problem-big">Des HS au hasard</strong>
+          <h3>payées à l'estime</h3>
+          <p>Majorations oubliées, heures non déclarées, erreurs de calcul. Au final, l'entreprise paie trop — ou pas assez.</p>
+        </article>
+      </div>
+      <blockquote class="problem-quote">
+        <p>« Le problème n'est pas de surveiller les gens. C'est de payer juste, et de pouvoir le prouver. »</p>
+        <cite>— La conviction Wakhtu</cite>
+      </blockquote>
+      <p class="footnote">* Ordres de grandeur issus de discussions avec des dirigeants de PME. Pas une statistique officielle.</p>
+    </div>
+  </section>
+
+  <section class="section features" id="fonctionnalites">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow dark">Le produit</span>
+        <h2>Un pointage pensé pour ici.<br>Pas une copie de l'ailleurs.</h2>
+        <p class="section-sub">Tout dans un seul outil, sans jargon : pointage, équipe, heures supérieures et pré-paie. Wakhtu l'adapte aux contraintes réelles des PME sénégalaises.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span class="feature-icon"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <h3>Kiosque en 2 secondes</h3>
+          <p>Une tablette, un ancien téléphone ou le PC de la caisse. L'employé tape son code à 4 chiffres : c'est pointé. Aucun matériel à acheter.</p>
+          <span class="feature-meta">Code PIN · QR · badge NFC</span>
+        </article>
+
+        <article class="feature-card feature-highlight">
+          <span class="feature-icon light"><svg class="icon"><use href="#i-phone"/></svg></span>
+          <span class="feature-badge">Notre différence</span>
+          <h3>Sans smartphone, sans badge</h3>
+          <p>Un agent de sécurité, un manutentionnaire, une femme de ménage n'ont pas toujours de smartphone. Chez Wakhtu, ils pointent quand même : par <strong>appel manqué</strong> sur un numéro dédié.</p>
+          <span class="feature-meta light">Inclus dans tous les plans</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon"><svg class="icon"><use href="#i-wifi-off"/></svg></span>
+          <h3>Hors-ligne par défaut</h3>
+          <p>Coupure internet ou pas de forfait ? Les pointages restent sur l'appareil et se synchronisent tout seuls au retour du réseau. Rien ne se perd.</p>
+          <span class="feature-meta">Sync automatique · zéro perte</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+          <h3>Heures sup au franc près</h3>
+          <p>Majorations CCNI 2019 calculées automatiquement : +15 %, +40 %, +60 %, +100 %. Export Excel ou Sage prêt pour votre paie.</p>
+          <span class="feature-meta">Conforme au Code du travail</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+          <h3>Le récap sur WhatsApp</h3>
+          <p>Chaque soir, votre téléphone reçoit l'essentiel : présents, retards, absences, coût des heures sup. Vous décidez avec des chiffres, pas au feeling.</p>
+          <span class="feature-meta">Alerte retard · digest 20 h</span>
+        </article>
+
+        <article class="feature-card">
+          <span class="feature-icon"><svg class="icon"><use href="#i-building"/></svg></span>
+          <h3>Multi-sites, un seul regard</h3>
+          <p>Plateau, Almadies, Thiès : chaque kiosque travaille seul, la direction voit tout. Comparaison des sites, coûts par équipe, alertes ciblées.</p>
+          <span class="feature-meta">Jusqu'à 3 sites inclus</span>
+        </article>
+      </div>
+
+      <div class="compare">
+        <div class="compare-head">
+          <span class="eyebrow dark">Avant / Après</span>
+          <h3>Ce qui change, concrètement.</h3>
+        </div>
+        <div class="compare-table" role="table" aria-label="Comparaison cahier Excel et Wakhtu">
+          <div class="compare-row compare-title" role="row">
+            <span role="columnheader"></span>
+            <span role="columnheader">Cahier + Excel</span>
+            <span role="columnheader" class="compare-brand">Wakhtu</span>
+          </div>
+          <div class="compare-row" role="row"><span role="cell">Pointage</span><span role="cell">5 minutes, illisible</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> 2 secondes, horodaté</span></div>
+          <div class="compare-row" role="row"><span role="cell">Heures sup</span><span role="cell">Calculées à la main</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> Automatiques, CCNI 2019</span></div>
+          <div class="compare-row" role="row"><span role="cell">Litige</span><span role="cell">Parole contre parole</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> Journal horodaté</span></div>
+          <div class="compare-row" role="row"><span role="cell">Paie</span><span role="cell">2 à 3 jours</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> Export en 1 clic</span></div>
+          <div class="compare-row" role="row"><span role="cell">Coupure réseau</span><span role="cell">Tout s'arrête</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> Le kiosque continue</span></div>
+          <div class="compare-row" role="row"><span role="cell">Employé sans smartphone</span><span role="cell">Pas de preuve</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> PIN ou appel manqué</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="comment">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow dark">En 3 étapes</span>
+        <h2>Installé en 10 minutes.<br>Adopté dès le premier jour.</h2>
+      </div>
+      <div class="how-grid">
+        <article class="how-step">
+          <span class="step-num">01</span>
+          <span class="step-icon"><svg class="icon"><use href="#i-maximize"/></svg></span>
+          <h3>Ouvrez le kiosque</h3>
+          <p>Sur n'importe quelle tablette, un vieux téléphone ou le PC de la caisse. Vous choisissez le site, l'horaire et les jours fériés. C'est prêt.</p>
+        </article>
+        <article class="how-step">
+          <span class="step-num">02</span>
+          <span class="step-icon"><svg class="icon"><use href="#i-qr"/></svg></span>
+          <h3>L'équipe pointe</h3>
+          <p>Code à 4 chiffres, QR personnel, badge NFC ou appel manqué. Chaque pointage est horodaté, géolocalisé si vous l'activez, et conservé hors-ligne.</p>
+        </article>
+        <article class="how-step">
+          <span class="step-num">03</span>
+          <span class="step-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+          <h3>La paie est prête</h3>
+          <p>Heures normales, heures sup, retards, absences : tout est calculé. Vous validez, vous exportez vers Excel ou Sage. Le mois est bouclé.</p>
+        </article>
+      </div>
+      <div class="how-note">
+        <span class="how-note-icon"><svg class="icon"><use href="#i-wifi-off"/></svg></span>
+        <div>
+          <strong>Et si le réseau tombe ?</strong>
+          <p>Wakhtu continue de fonctionner. Les pointages se stockent localement et se synchronisent automatiquement dès que la connexion revient. Aucun employé ne reste « non pointé » à cause d'une coupure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section usecases">
+    <div class="container usecases-inner">
+      <div class="usecases-copy">
+        <span class="eyebrow dark">Pour qui ?</span>
+        <h2>Là où les équipes sont sur le terrain.</h2>
+        <p>Pas besoin d'être une grande entreprise. Wakhtu est né pour les équipes qui travaillent en horaires, sur plusieurs sites, avec des réalités différentes.</p>
+      </div>
+      <div class="usecase-pills">
+        <span class="pill"><svg class="icon"><use href="#i-building"/></svg> Commerces &amp; boutiques</span>
+        <span class="pill"><svg class="icon"><use href="#i-clock"/></svg> Restaurants &amp; hôtels</span>
+        <span class="pill"><svg class="icon"><use href="#i-shield"/></svg> Cliniques &amp; pharmacies</span>
+        <span class="pill"><svg class="icon"><use href="#i-users"/></svg> Chantiers &amp; BTP</span>
+        <span class="pill"><svg class="icon"><use href="#i-lock"/></svg> Sociétés de gardiennage</span>
+        <span class="pill"><svg class="icon"><use href="#i-card"/></svg> Ateliers &amp; industrie</span>
+        <span class="pill"><svg class="icon"><use href="#i-phone"/></svg> Centres d'appel</span>
+        <span class="pill"><svg class="icon"><use href="#i-calendar"/></svg> Écoles &amp; structures</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section spaces" id="espaces">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow dark">Deux espaces, une plateforme</span>
+        <h2>Le salarié pointe.<br>La direction décide.</h2>
+        <p class="section-sub">Une même plateforme, deux expériences distinctes. L'employé ne voit que le kiosque. Le responsable voit l'entreprise, les sites, les heures et la paie.</p>
+      </div>
+
+      <div class="spaces-grid">
+        <article class="space-card space-employee">
+          <div class="space-head">
+            <span class="space-badge"><svg class="icon"><use href="#i-user"/></svg> Espace salarié</span>
+            <span class="space-tag"><svg class="icon"><use href="#i-lock"/></svg> Kiosque uniquement</span>
+          </div>
+          <h3>Un seul écran.<br>Zéro distraction.</h3>
+          <p>L'employé arrive, saisit son code, prend sa photo et repart. Il ne voit ni les salaires, ni les autres sites, ni les rapports.</p>
+          <ul class="space-list">
+            <li><svg class="icon"><use href="#i-camera"/></svg><span><strong>Photo de pointage</strong>Une preuve visuelle, sans badge.</span></li>
+            <li><svg class="icon"><use href="#i-wifi-off"/></svg><span><strong>Hors-ligne</strong>Le kiosque continue même sans réseau.</span></li>
+            <li><svg class="icon"><use href="#i-phone"/></svg><span><strong>Sans smartphone</strong>PIN, QR, badge ou appel manqué.</span></li>
+          </ul>
+          <button class="btn btn-dark btn-block" data-open-employee>Ouvrir l'espace salarié <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </article>
+
+        <article class="space-card space-manager">
+          <div class="space-head">
+            <span class="space-badge gold"><svg class="icon"><use href="#i-grid"/></svg> Espace direction</span>
+            <span class="space-tag"><svg class="icon"><use href="#i-shield"/></svg> Accès protégé</span>
+          </div>
+          <h3>Tout le reste,<br>centralisé.</h3>
+          <p>Le dirigeant voit chaque site, chaque retard, chaque heure sup. Il corrige, compare, exporte et décide — depuis un seul tableau de bord.</p>
+          <ul class="space-list">
+            <li><svg class="icon"><use href="#i-building"/></svg><span><strong>Multi-sites</strong>Une vue consolidée, site par site.</span></li>
+            <li><svg class="icon"><use href="#i-chart"/></svg><span><strong>Rapports</strong>Présence, ponctualité, coût des heures sup.</span></li>
+            <li><svg class="icon"><use href="#i-wallet"/></svg><span><strong>Pré-paie</strong>Heures validées, export Excel / Sage.</span></li>
+          </ul>
+          <button class="btn btn-terra btn-block" data-open-app="dashboard">Ouvrir le pilotage <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </article>
+      </div>
+
+      <p class="spaces-foot"><svg class="icon"><use href="#i-shield"/></svg> Le passage de l'espace salarié à l'espace direction demande le code de l'entreprise.</p>
+    </div>
+  </section>
+
+  <section class="section pricing" id="tarifs">
+    <div class="container">
+      <div class="section-head center">
+        <span class="eyebrow dark">Tarifs</span>
+        <h2>Un prix de PME.<br>Pas de mauvaise surprise.</h2>
+        <p class="section-sub">Sans matériel, sans engagement, sans frais d'installation. Vous payez par mois, par employé actif — et vous pouvez partir avec vos données.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <span class="price-kicker">Essentiel</span>
+          <div class="price"><strong>9 900</strong><span>FCFA / mois</span></div>
+          <p class="price-sub">Pour se lancer proprement.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> Jusqu'à 15 employés</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> 1 site, kiosque illimité</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> PIN, QR &amp; appel manqué</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Heures sup CCNI 2019</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Export Excel</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Support WhatsApp</li>
+          </ul>
+          <button class="btn btn-outline btn-block" data-open-app="dashboard">Tester la démo</button>
+        </article>
+
+        <article class="price-card price-featured">
+          <span class="price-flag">Le plus choisi</span>
+          <span class="price-kicker">Croissance</span>
+          <div class="price"><strong>24 900</strong><span>FCFA / mois</span></div>
+          <p class="price-sub">Pour gérer plusieurs équipes.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> Jusqu'à 50 employés</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Jusqu'à 3 sites</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Tout l'Essentiel, plus :</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Récap &amp; alertes WhatsApp</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Badge NFC &amp; photo anti-fraude</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Pré-paie &amp; export Sage</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Support prioritaire</li>
+          </ul>
+          <button class="btn btn-dark btn-block" data-open-app="dashboard">Lancer la démo <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </article>
+
+        <article class="price-card">
+          <span class="price-kicker">Entreprise</span>
+          <div class="price"><strong>Sur devis</strong><span>adapté à votre effectif</span></div>
+          <p class="price-sub">Pour les groupes et multi-sites.</p>
+          <ul>
+            <li><svg class="icon"><use href="#i-check"/></svg> Employés &amp; sites illimités</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> API &amp; intégrations paie</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Formation sur site</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Accompagnement déploiement</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> SLA &amp; support dédié</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Hébergement &amp; audit</li>
+          </ul>
+          <button class="btn btn-outline btn-block" data-open-contact>Parler à un humain</button>
+        </article>
+      </div>
+
+      <div class="pricing-foot">
+        <span><svg class="icon"><use href="#i-check-circle"/></svg> 30 jours d'essai</span>
+        <span><svg class="icon"><use href="#i-check-circle"/></svg> Sans engagement</span>
+        <span><svg class="icon"><use href="#i-check-circle"/></svg> Données exportables</span>
+        <span><svg class="icon"><use href="#i-check-circle"/></svg> Offre de lancement : -50 % les 3 premiers mois</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <div class="cta-copy">
+          <span class="eyebrow light">Prêt à essayer ?</span>
+          <h2>Vos heures méritent mieux<br>qu'un cahier.</h2>
+          <p>Ouvrez la démo, pointez avec Awa, simulez un retard, exportez la paie. Tout est interactif — et rien ne quitte votre navigateur.</p>
+          <div class="cta-actions">
+            <button class="btn btn-terra btn-lg" data-open-app="dashboard">Lancer la démo <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            <button class="btn btn-ghost-light btn-lg" data-open-contact>Demander une démo</button>
+          </div>
+        </div>
+        <div class="cta-aside">
+          <div class="cta-stat"><strong>2 s</strong><span>pour pointer</span></div>
+          <div class="cta-stat"><strong>0 FCFA</strong><span>de matériel</span></div>
+          <div class="cta-stat"><strong>100 %</strong><span>hors-ligne</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="logo-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <span class="brand-name light">wakhtu<span class="brand-dot">.</span></span>
+        </a>
+        <p>Le pointage qui tient compte de votre réalité.<br>Conçu à Dakar, pour les PME d'ici.</p>
+        <span class="footer-demo">Démo concept · données fictives</span>
+      </div>
+      <div class="footer-col">
+        <strong>Produit</strong>
+        <a href="#fonctionnalites">Fonctionnalités</a>
+        <a href="#comment">Comment ça marche</a>
+        <a href="#tarifs">Tarifs</a>
+        <button class="linklike" data-open-app="kiosk">Kiosque de pointage</button>
+      </div>
+      <div class="footer-col">
+        <strong>Entreprise</strong>
+        <button class="linklike" data-open-pitch>Pitch 90 secondes</button>
+        <button class="linklike" data-open-contact>Nous contacter</button>
+        <span>Dakar, Sénégal</span>
+      </div>
+      <div class="footer-col">
+        <strong>Confiance</strong>
+        <span>Hébergement local</span>
+        <span>Données exportables</span>
+        <span>Conforme CDP*</span>
+        <span class="footer-fine">* biométrie optionnelle, sur autorisation</span>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 Wakhtu. Démo conceptuelle.</span>
+      <span>Conçu au Sénégal, pour les réalités du terrain.</span>
+    </div>
+  </footer>
+</div>
+
+<!-- ==================== APPLICATION ==================== -->
+<div id="view-app" class="view">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <a class="brand" href="#" data-exit-demo>
+          <span class="logo-mark"><svg class="icon"><use href="#i-logo"/></svg></span>
+          <span class="brand-name light">wakhtu<span class="brand-dot">.</span></span>
+        </a>
+        <span class="tag-demo">DÉMO</span>
+      </div>
+
+      <button class="company-card" id="btn-company" type="button" title="Configurer l'entreprise">
+        <span class="company-logo" id="company-logo">TM</span>
+        <span class="company-text">
+          <strong id="company-name">Teranga Market</strong>
+          <span id="company-meta">22 employés · 3 sites</span>
+        </span>
+        <svg class="icon company-chevron"><use href="#i-chevron-down"/></svg>
+      </button>
+
+      <nav class="side-nav" aria-label="Navigation de l'application">
+        <button class="side-link active" data-panel="dashboard"><svg class="icon"><use href="#i-grid"/></svg><span>Tableau de bord</span></button>
+        <button class="side-link" data-panel="kiosk"><svg class="icon"><use href="#i-clock"/></svg><span>Kiosque</span><span class="nav-pill">2 s</span></button>
+        <button class="side-link" data-panel="team"><svg class="icon"><use href="#i-users"/></svg><span>Équipe</span><span class="nav-count" id="nav-team-count">22</span></button>
+        <button class="side-link" data-panel="sites"><svg class="icon"><use href="#i-building"/></svg><span>Sites</span><span class="nav-count" id="nav-site-count">3</span></button>
+        <button class="side-link" data-panel="payroll"><svg class="icon"><use href="#i-wallet"/></svg><span>Pré-paie</span></button>
+        <button class="side-link" data-panel="reports"><svg class="icon"><use href="#i-chart"/></svg><span>Rapports</span></button>
+      </nav>
+
+      <div class="side-divider"></div>
+
+      <nav class="side-nav side-nav-secondary" aria-label="Configuration">
+        <button class="side-link" data-panel="settings"><svg class="icon"><use href="#i-settings"/></svg><span>Configuration</span></button>
+      </nav>
+
+      <div class="side-divider"></div>
+
+      <div class="side-card">
+        <div class="side-card-head"><span class="offline-dot"></span> Mode hors-ligne</div>
+        <p><span id="pending-sync">3</span> pointages en attente de synchronisation.</p>
+        <button class="side-sync" id="btn-sync"><svg class="icon"><use href="#i-refresh"/></svg> Synchroniser</button>
+      </div>
+
+      <div class="side-help">
+        <span class="side-help-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
+        <div><strong>Besoin d'aide ?</strong><span>WhatsApp · réponse en 5 min</span></div>
+      </div>
+
+      <div class="sidebar-user">
+        <span class="avatar avatar-cream" id="sidebar-avatar">MN</span>
+        <div class="sidebar-user-text"><strong id="sidebar-user-name">Moussa Ndiaye</strong><span id="sidebar-user-role">Directeur général</span></div>
+        <button class="icon-btn ghost" id="btn-exit" title="Quitter et verrouiller" aria-label="Quitter et verrouiller"><svg class="icon"><use href="#i-logout"/></svg></button>
+      </div>
+    </aside>
+
+    <div class="app-main">
+      <header class="topbar">
+        <button class="icon-btn mobile-menu" id="btn-mobile-menu" aria-label="Ouvrir le menu"><svg class="icon"><use href="#i-menu"/></svg></button>
+        <div class="topbar-title">
+          <span class="crumb" id="topbar-company">Teranga Market</span>
+          <h2 id="page-title">Tableau de bord</h2>
+        </div>
+        <div class="topbar-actions">
+          <label class="site-select">
+            <svg class="icon"><use href="#i-pin"/></svg>
+            <select id="site-select" aria-label="Filtrer par site">
+              <option value="all">Tous les sites</option>
+              <option value="Plateau">Plateau</option>
+              <option value="Almadies">Almadies</option>
+              <option value="Thiès">Thiès</option>
+            </select>
+            <svg class="icon chevron"><use href="#i-chevron-down"/></svg>
+          </label>
+          <span class="topbar-date" id="topbar-date">Vendredi 4 déc. 2026</span>
+          <span class="demo-pill"><span class="pulse-dot"></span> Données de démo</span>
+          <button class="icon-btn" id="btn-bell" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notif-dot" id="notif-dot"></span></button>
+          <span class="avatar avatar-sm" id="topbar-avatar">MN</span>
+        </div>
+      </header>
+
+      <main class="app-content">
+        <!-- ===== TABLEAU DE BORD ===== -->
+        <section class="panel active" data-panel-view="dashboard">
+          <div class="page-head">
+            <div>
+              <h1 id="greeting">Bonjour M. Ndiaye 👋</h1>
+              <p id="dashboard-sub">Voici la journée du vendredi 4 décembre. 4 retards à surveiller.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-light" id="btn-export-day"><svg class="icon"><use href="#i-download"/></svg> Exporter le jour</button>
+              <button class="btn btn-dark" data-open-app="kiosk"><svg class="icon"><use href="#i-clock"/></svg> Ouvrir le kiosque</button>
+            </div>
+          </div>
+
+          <div class="demo-banner">
+            <span class="demo-banner-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span>
+            <p><strong>Mode démonstration.</strong> Les données sont fictives, mais tout est interactif : pointez, corrigez, exportez. <span class="demo-banner-hint">Astuce : ouvrez le kiosque et tapez le code <kbd>7913</kbd>.</span></p>
+            <button class="demo-reset" id="btn-reset-demo"><svg class="icon"><use href="#i-refresh"/></svg> Réinitialiser</button>
+          </div>
+
+          <div class="kpi-grid">
+            <article class="kpi">
+              <div class="kpi-top"><span class="kpi-icon green"><svg class="icon"><use href="#i-users"/></svg></span><span class="kpi-trend up" id="kpi-present-trend">86 %</span></div>
+              <span class="kpi-label">Présents</span>
+              <strong class="kpi-value" id="kpi-present">18 <span>/ 22</span></strong>
+              <span class="kpi-sub" id="kpi-present-sub">1 en congé · 86 % de présence</span>
+            </article>
+            <article class="kpi">
+              <div class="kpi-top"><span class="kpi-icon amber"><svg class="icon"><use href="#i-clock"/></svg></span><span class="kpi-trend warn" id="kpi-late-trend">+1 vs hier</span></div>
+              <span class="kpi-label">Retards</span>
+              <strong class="kpi-value" id="kpi-late">4</strong>
+              <span class="kpi-sub" id="kpi-late-sub">dont 2 de plus de 15 min</span>
+            </article>
+            <article class="kpi">
+              <div class="kpi-top"><span class="kpi-icon red"><svg class="icon"><use href="#i-user-x"/></svg></span><span class="kpi-trend down" id="kpi-absent-trend">À traiter</span></div>
+              <span class="kpi-label">Absents</span>
+              <strong class="kpi-value" id="kpi-absent">3</strong>
+              <span class="kpi-sub" id="kpi-absent-sub">2 non justifiées</span>
+            </article>
+            <article class="kpi">
+              <div class="kpi-top"><span class="kpi-icon terra"><svg class="icon"><use href="#i-wallet"/></svg></span><span class="kpi-trend neutral">Cette semaine</span></div>
+              <span class="kpi-label">Heures sup</span>
+              <strong class="kpi-value" id="kpi-ot">20 h 30</strong>
+              <span class="kpi-sub" id="kpi-ot-sub">≈ 31 316 FCFA à valider</span>
+            </article>
+          </div>
+
+          <div class="dash-main">
+            <article class="card chart-card">
+              <header class="card-head">
+                <div>
+                  <h3>Présence de la semaine</h3>
+                  <p>Tous les sites · semaine 49</p>
+                </div>
+                <div class="chart-legend"><span class="legend-dot"></span> Taux de présence <span class="legend-line"></span> Objectif 95 %</div>
+              </header>
+              <div class="week-chart" id="week-chart" role="img" aria-label="Graphique du taux de présence de la semaine"></div>
+              <footer class="chart-foot">
+                <span><strong id="chart-avg">87 %</strong> de moyenne cette semaine</span>
+                <span class="chart-delta up"><svg class="icon"><use href="#i-check-circle"/></svg> +3 pts vs semaine dernière</span>
+              </footer>
+            </article>
+
+            <article class="card feed-card">
+              <header class="card-head">
+                <div><h3>En direct</h3><p>Derniers mouvements</p></div>
+                <span class="live-pill"><span class="pulse-dot"></span> Live</span>
+              </header>
+              <div class="live-feed" id="live-feed"></div>
+              <footer class="feed-foot">
+                <button class="linklike" data-open-app="kiosk">Ouvrir le kiosque <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+              </footer>
+            </article>
+          </div>
+
+          <div class="dash-bottom">
+            <article class="card donut-card">
+              <header class="card-head"><div><h3>Présents par site</h3><p>Aujourd'hui, à l'instant</p></div></header>
+              <div class="donut-wrap">
+                <div class="donut" id="site-donut" role="img" aria-label="Répartition des présents par site"></div>
+                <div class="donut-legend" id="site-legend"></div>
+              </div>
+            </article>
+
+            <article class="card alerts-card">
+              <header class="card-head">
+                <div><h3>À traiter</h3><p>Priorités du jour</p></div>
+                <span class="count-badge" id="alerts-count">3</span>
+              </header>
+              <div class="alerts" id="alerts-list"></div>
+            </article>
+
+            <article class="card insight-card">
+              <header class="card-head"><div><h3>Coût des heures sup</h3><p>Semaine en cours</p></div><span class="insight-icon"><svg class="icon"><use href="#i-wallet"/></svg></span></header>
+              <strong class="insight-value" id="insight-ot">31 316 FCFA</strong>
+              <p class="insight-sub" id="insight-ot-sub">sur un budget de 40 000 FCFA</p>
+              <div class="budget-bar"><span id="insight-budget-bar" style="width:72%"></span></div>
+              <p class="insight-note" id="insight-note"><svg class="icon"><use href="#i-check-circle"/></svg> Vous êtes à 72 % du budget hebdo.</p>
+              <button class="linklike" data-open-app="payroll">Voir la pré-paie <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== KIOSQUE ===== -->
+        <section class="panel" data-panel-view="kiosk">
+          <div class="page-head">
+            <div>
+              <h1>Kiosque de pointage</h1>
+              <p>Mode tablette · <span id="kiosk-site-label">tous les sites</span> · fonctionne sans internet</p>
+            </div>
+            <div class="page-actions">
+              <span class="live-pill"><span class="pulse-dot"></span> En direct</span>
+              <button class="btn btn-light" id="btn-fullscreen"><svg class="icon"><use href="#i-maximize"/></svg> Plein écran</button>
+            </div>
+          </div>
+
+          <div class="kiosk-layout">
+            <div class="kiosk-shell">
+              <div class="tablet">
+                <span class="tablet-cam"></span>
+                <div class="tablet-screen">
+                  <div class="kiosk-top">
+                    <span class="kiosk-brand"><svg class="icon"><use href="#i-logo"/></svg> wakhtu<span class="brand-dot">.</span></span>
+                    <button class="kiosk-site-btn" id="btn-kiosk-location" type="button" title="Changer le lieu affiché sur le kiosque">
+                      <svg class="icon"><use href="#i-building"/></svg>
+                      <span id="kiosk-site">Teranga Market · Plateau</span>
+                      <svg class="icon kiosk-site-edit"><use href="#i-chevron-down"/></svg>
+                    </button>
+                    <span class="kiosk-offline"><span class="offline-dot"></span> hors-ligne</span>
+                  </div>
+
+                  <div class="kiosk-hero">
+                    <div class="kiosk-clock" id="kiosk-clock">--:--<span>:--</span></div>
+                    <div class="kiosk-dateline">
+                      <span class="kiosk-date" id="kiosk-date">Chargement de la date…</span>
+                      <span class="kiosk-tz"><svg class="icon"><use href="#i-clock"/></svg> Heure de Dakar · GMT</span>
+                    </div>
+                    <div class="kiosk-session">
+                      <span class="kiosk-session-pill"><svg class="icon"><use href="#i-building"/></svg> Lieu <strong id="kiosk-context-site">Plateau</strong></span>
+                      <span class="kiosk-session-pill"><svg class="icon"><use href="#i-clock"/></svg> Service <strong id="kiosk-shift">08:00 – 17:00</strong></span>
+                    </div>
+                  </div>
+
+                  <div class="kiosk-flow" id="kiosk-flow" aria-label="Étapes du pointage">
+                    <span class="kiosk-flow-step is-active" data-flow="pin"><i>1</i><b>Code</b></span>
+                    <span class="kiosk-flow-line" aria-hidden="true"></span>
+                    <span class="kiosk-flow-step" data-flow="photo"><i>2</i><b>Photo</b></span>
+                    <span class="kiosk-flow-line" aria-hidden="true"></span>
+                    <span class="kiosk-flow-step" data-flow="done"><i>3</i><b>Confirmé</b></span>
+                  </div>
+
+                  <div class="kiosk-pin">
+                    <p class="kiosk-instruction" id="kiosk-instruction">Saisissez votre code pour pointer</p>
+
+                    <div class="kiosk-dots" id="kiosk-dots" aria-label="Code à 4 chiffres"><i></i><i></i><i></i><i></i></div>
+
+                    <div class="kiosk-keypad" id="keypad" aria-label="Clavier numérique">
+                      <button data-key="1">1</button><button data-key="2">2</button><button data-key="3">3</button>
+                      <button data-key="4">4</button><button data-key="5">5</button><button data-key="6">6</button>
+                      <button data-key="7">7</button><button data-key="8">8</button><button data-key="9">9</button>
+                      <button data-key="back" class="soft" aria-label="Effacer le dernier chiffre"><svg class="icon"><use href="#i-backspace"/></svg></button>
+                      <button data-key="0">0</button>
+                      <button data-key="ok" class="ok">OK <svg class="icon"><use href="#i-check"/></svg></button>
+                    </div>
+
+                    <div class="kiosk-links">
+                      <button type="button" class="kiosk-link" id="btn-kiosk-help"><svg class="icon"><use href="#i-phone"/></svg> Code oublié ?</button>
+                      <button type="button" class="kiosk-link subtle" id="btn-kiosk-clear">Effacer</button>
+                    </div>
+                  </div>
+
+                  <div class="kiosk-foot">Assistance responsable · <strong>77 000 00 00</strong></div>
+
+                  <div class="kiosk-action" id="kiosk-action" aria-hidden="true"></div>
+
+                  <div class="kiosk-overlay" id="kiosk-overlay" aria-live="polite"></div>
+
+                  <div class="photo-capture" id="photo-capture" aria-hidden="true">
+                    <div class="photo-capture-head">
+                      <span class="photo-kicker"><svg class="icon"><use href="#i-camera"/></svg> <span id="photo-kicker">Vérification photo</span></span>
+                      <span class="photo-countdown" id="photo-countdown" aria-live="polite"></span>
+                    </div>
+                    <div class="photo-person">
+                      <span class="photo-person-avatar" id="photo-person-avatar"></span>
+                      <div class="photo-person-text">
+                        <strong id="photo-person-name">Employé</strong>
+                        <span id="photo-person-meta">Poste · Lieu</span>
+                      </div>
+                      <span class="photo-person-time" id="photo-person-time">--:--</span>
+                    </div>
+                    <div class="photo-frame" id="photo-frame">
+                      <video id="photo-video" autoplay playsinline muted></video>
+                      <img class="photo-preview" id="photo-preview" alt="Aperçu de la photo de pointage" hidden>
+                      <canvas id="photo-canvas" hidden></canvas>
+                      <div class="photo-placeholder" id="photo-placeholder">
+                        <span class="photo-placeholder-icon" id="photo-placeholder-icon"><svg class="icon"><use href="#i-user"/></svg></span>
+                        <strong id="photo-placeholder-title">Prêt à vous photographier</strong>
+                        <span id="photo-placeholder-note">La photo est liée à votre pointage.</span>
+                      </div>
+                      <div class="photo-flash" id="photo-flash"></div>
+                    </div>
+                    <div class="photo-meter" id="photo-meter"><span id="photo-meter-fill"></span></div>
+                    <p class="photo-status" id="photo-status">Regardez la caméra, puis prenez la photo.</p>
+                    <div class="photo-actions">
+                      <button class="btn btn-terra btn-sm" id="btn-photo-capture" type="button"><svg class="icon"><use href="#i-camera"/></svg> Prendre la photo</button>
+                      <button class="btn btn-ghost-light btn-sm" id="btn-photo-skip" type="button">Annuler</button>
+                    </div>
+                    <p class="photo-privacy"><svg class="icon"><use href="#i-shield"/></svg> Photo utilisée uniquement comme preuve de pointage.</p>
+                  </div>
+                </div>
+              </div>
+              <div class="kiosk-under">
+                <span><svg class="icon"><use href="#i-wifi-off"/></svg> Les pointages restent sur l'appareil même sans réseau.</span>
+                <span class="kiosk-under-hint">Codes de démo : <kbd>1234</kbd> <kbd>7913</kbd></span>
+              </div>
+            </div>
+
+            <aside class="kiosk-side">
+              <article class="card demo-test">
+                <header class="card-head">
+                  <div class="head-with-icon"><span class="spark-icon"><svg class="icon"><use href="#i-sparkles"/></svg></span><div><h3>Tester un pointage</h3><p>Un clic, comme sur la tablette.</p></div></div>
+                </header>
+                <div class="demo-chips">
+                  <button class="demo-chip" data-demo-pin="1234">
+                    <span class="avatar avatar-sm terra">AD</span>
+                    <span class="demo-chip-text"><strong>Awa Diop</strong><small>Déjà pointée · code 1234</small></span>
+                    <span class="chip-tag">Départ</span>
+                  </button>
+                  <button class="demo-chip" data-demo-pin="7913">
+                    <span class="avatar avatar-sm gold">KF</span>
+                    <span class="demo-chip-text"><strong>Khady Faye</strong><small>Absente ce matin · code 7913</small></span>
+                    <span class="chip-tag warn">Retard</span>
+                  </button>
+                  <button class="demo-chip" data-demo-call="true">
+                    <span class="avatar avatar-sm green">SG</span>
+                    <span class="demo-chip-text"><strong>Samba Gaye</strong><small>Sans smartphone · appel manqué</small></span>
+                    <span class="chip-tag ok">Inclusif</span>
+                  </button>
+                </div>
+                <p class="demo-note"><svg class="icon"><use href="#i-shield"/></svg> Codes fictifs. Aucune donnée réelle n'est enregistrée.</p>
+              </article>
+
+              <article class="card">
+                <header class="card-head"><div><h3>Derniers pointages</h3><p>Mis à jour en direct</p></div><span class="live-pill small"><span class="pulse-dot"></span> Live</span></header>
+                <div class="kiosk-last" id="kiosk-last"></div>
+              </article>
+
+              <article class="card">
+                <header class="card-head"><div><h3>4 façons de pointer</h3><p>Un mode par réalité</p></div></header>
+                <ul class="mode-list">
+                  <li><span class="mode-icon"><svg class="icon"><use href="#i-lock"/></svg></span><div><strong>Code PIN</strong><span>2 secondes, sur le kiosque</span></div></li>
+                  <li><span class="mode-icon"><svg class="icon"><use href="#i-qr"/></svg></span><div><strong>QR personnel</strong><span>Chaque employé a son QR</span></div></li>
+                  <li><span class="mode-icon"><svg class="icon"><use href="#i-card"/></svg></span><div><strong>Badge NFC</strong><span>Pour les sites à fort trafic</span></div></li>
+                  <li><span class="mode-icon highlight"><svg class="icon"><use href="#i-phone"/></svg></span><div><strong>Appel manqué</strong><span>Sans smartphone, sans internet</span></div></li>
+                </ul>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <!-- ===== ÉQUIPE ===== -->
+        <section class="panel" data-panel-view="team">
+          <div class="page-head">
+            <div>
+              <h1>L'équipe</h1>
+              <p><span id="team-count">22 employés</span> · 3 sites · <span id="team-sync">3 pointages en attente</span></p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-light" id="btn-team-export"><svg class="icon"><use href="#i-download"/></svg> Exporter</button>
+              <button class="btn btn-dark" id="btn-add-employee"><svg class="icon"><use href="#i-plus"/></svg> Ajouter un employé</button>
+            </div>
+          </div>
+
+          <div class="team-toolbar">
+            <label class="search-box">
+              <svg class="icon"><use href="#i-search"/></svg>
+              <input type="search" id="team-search" placeholder="Rechercher un nom, un poste, un site…" autocomplete="off">
+            </label>
+            <div class="filters" id="team-filters" role="group" aria-label="Filtrer l'équipe">
+              <button class="filter active" data-filter="all">Tous <span id="filter-all-count">22</span></button>
+              <button class="filter" data-filter="present">Présents <span id="filter-present-count">18</span></button>
+              <button class="filter" data-filter="late">Retards <span id="filter-late-count">4</span></button>
+              <button class="filter" data-filter="absent">Absents <span id="filter-absent-count">3</span></button>
+              <button class="filter" data-filter="leave">Congés <span id="filter-leave-count">1</span></button>
+            </div>
+          </div>
+
+          <div class="card table-card">
+            <div class="table-scroll">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Employé</th>
+                    <th>Site</th>
+                    <th>Arrivée</th>
+                    <th>Départ</th>
+                    <th class="num">HS / sem.</th>
+                    <th>Statut</th>
+                    <th class="col-action"></th>
+                  </tr>
+                </thead>
+                <tbody id="team-tbody"></tbody>
+              </table>
+            </div>
+            <div class="table-empty" id="team-empty" hidden>
+              <span class="empty-icon"><svg class="icon"><use href="#i-search"/></svg></span>
+              <strong>Aucun employé trouvé</strong>
+              <p>Essayez un autre nom, un autre poste ou retirez le filtre.</p>
+            </div>
+            <footer class="table-foot">
+              <span><svg class="icon"><use href="#i-shield"/></svg> Chaque correction est horodatée et tracée. Les employés peuvent consulter leurs heures.</span>
+              <span class="table-foot-hint">Cliquez sur une ligne pour ouvrir la fiche.</span>
+            </footer>
+          </div>
+        </section>
+
+        <!-- ===== PRÉ-PAIE ===== -->
+        <section class="panel" data-panel-view="payroll">
+          <div class="page-head">
+            <div>
+              <h1>Pré-paie</h1>
+              <p id="payroll-period">Décembre 2026 · clôture le 31/12 · 22 employés</p>
+            </div>
+            <div class="page-actions">
+              <span class="status-pill" id="payroll-status"><span class="pulse-dot"></span> Période ouverte</span>
+              <button class="btn btn-light" id="btn-export-payroll"><svg class="icon"><use href="#i-download"/></svg> Exporter CSV</button>
+              <button class="btn btn-dark" id="btn-validate-payroll"><svg class="icon"><use href="#i-check"/></svg> Valider la période</button>
+            </div>
+          </div>
+
+          <div class="pay-summary">
+            <article class="pay-sum-card">
+              <span class="pay-sum-icon green"><svg class="icon"><use href="#i-users"/></svg></span>
+              <span class="pay-sum-label">Masse salariale</span>
+              <strong id="payroll-total-mass">4 640 000 FCFA</strong>
+              <span class="pay-sum-sub" id="payroll-mass-sub">22 employés · base mensuelle</span>
+            </article>
+            <article class="pay-sum-card">
+              <span class="pay-sum-icon amber"><svg class="icon"><use href="#i-clock"/></svg></span>
+              <span class="pay-sum-label">Heures sup du mois</span>
+              <strong id="payroll-total-ot">82 h 00</strong>
+              <span class="pay-sum-sub">estimées sur 4 semaines</span>
+            </article>
+            <article class="pay-sum-card">
+              <span class="pay-sum-icon terra"><svg class="icon"><use href="#i-wallet"/></svg></span>
+              <span class="pay-sum-label">Coût des heures sup</span>
+              <strong id="payroll-total-cost">114 800 FCFA</strong>
+              <span class="pay-sum-sub">majorations CCNI incluses</span>
+            </article>
+            <article class="pay-sum-card pay-sum-total">
+              <span class="pay-sum-icon dark"><svg class="icon"><use href="#i-check-circle"/></svg></span>
+              <span class="pay-sum-label">Total pré-paie</span>
+              <strong id="payroll-total-all">4 754 800 FCFA</strong>
+              <span class="pay-sum-sub">prêt à être validé</span>
+            </article>
+          </div>
+
+          <div class="card table-card">
+            <header class="card-head payroll-head">
+              <div><h3>Détail par employé</h3><p>Heures sup calculées sur la semaine en cours, projetées sur le mois.</p></div>
+              <span class="pay-rule-tag"><svg class="icon"><use href="#i-shield"/></svg> CCNI 2019</span>
+            </header>
+            <div class="table-scroll">
+              <table class="data-table payroll-table">
+                <thead>
+                  <tr>
+                    <th>Employé</th>
+                    <th>Site</th>
+                    <th class="num">Salaire base</th>
+                    <th class="num">Taux horaire</th>
+                    <th class="num">HS / sem.</th>
+                    <th class="num">HS / mois</th>
+                    <th class="num">Coût HS</th>
+                    <th class="num">Total estimé</th>
+                  </tr>
+                </thead>
+                <tbody id="payroll-tbody"></tbody>
+                <tfoot>
+                  <tr>
+                    <td colspan="2"><strong>Total</strong></td>
+                    <td class="num" id="pay-foot-base"><strong>4 640 000</strong></td>
+                    <td class="num"></td>
+                    <td class="num" id="pay-foot-otw"><strong>20,5 h</strong></td>
+                    <td class="num" id="pay-foot-otm"><strong>82 h</strong></td>
+                    <td class="num" id="pay-foot-cost"><strong>114 800</strong></td>
+                    <td class="num" id="pay-foot-total"><strong>4 754 800</strong></td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
+            <footer class="table-foot">
+              <span><svg class="icon"><use href="#i-shield"/></svg> Taux : 15 % pour les 8 premières heures sup hebdo, 40 % au-delà, 60 % la nuit, 100 % les jours fériés de nuit.</span>
+              <span class="table-foot-hint">Montants en FCFA · export compatible Excel / Sage.</span>
+            </footer>
+          </div>
+
+          <div class="pay-notes">
+            <article class="card pay-note">
+              <span class="pay-note-icon"><svg class="icon"><use href="#i-check-circle"/></svg></span>
+              <div><strong>Ce que Wakhtu remplace</strong><p>Le tableur du mois, les recopies, les approximations. Vous validez une période, pas 22 bulletins.</p></div>
+            </article>
+            <article class="card pay-note">
+              <span class="pay-note-icon"><svg class="icon"><use href="#i-alert"/></svg></span>
+              <div><strong>Ce qui reste à faire</strong><p>Les cotisations IPRES, CSS et l'impôt sur le revenu restent dans votre logiciel de paie. Wakhtu prépare les heures, pas les bulletins.</p></div>
+            </article>
+            <article class="card pay-note">
+              <span class="pay-note-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+              <div><strong>Conformité &amp; preuve</strong><p>Chaque pointage et chaque correction sont horodatés. En cas de contrôle ou de litige, le journal est exportable.</p></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== SITES ===== -->
+        <section class="panel" data-panel-view="sites">
+          <div class="page-head">
+            <div>
+              <h1>Les sites</h1>
+              <p id="sites-sub">3 sites · 22 employés · vue consolidée</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-light" id="btn-sites-export"><svg class="icon"><use href="#i-download"/></svg> Exporter</button>
+              <button class="btn btn-dark" id="btn-sites-add"><svg class="icon"><use href="#i-plus"/></svg> Ajouter un site</button>
+            </div>
+          </div>
+
+          <div class="sites-overview" id="sites-overview"></div>
+          <div class="sites-grid" id="sites-grid"></div>
+
+          <article class="card sites-compare">
+            <header class="card-head">
+              <div><h3>Comparaison consolidée</h3><p>Présence, retards et coût des heures sup, site par site.</p></div>
+              <span class="pay-rule-tag"><svg class="icon"><use href="#i-shield"/></svg> Données consolidées</span>
+            </header>
+            <div class="table-scroll">
+              <table class="data-table site-table">
+                <thead>
+                  <tr>
+                    <th>Site</th>
+                    <th>Responsable</th>
+                    <th class="num">Effectif</th>
+                    <th class="num">Présents</th>
+                    <th class="num">Retards</th>
+                    <th class="num">Absents</th>
+                    <th class="num">HS / sem.</th>
+                    <th class="num">Coût HS</th>
+                    <th>Taux</th>
+                  </tr>
+                </thead>
+                <tbody id="sites-tbody"></tbody>
+              </table>
+            </div>
+            <footer class="table-foot">
+              <span><svg class="icon"><use href="#i-wifi-off"/></svg> Chaque site peut fonctionner hors-ligne et se synchroniser plus tard.</span>
+              <span class="table-foot-hint">Cliquez sur un site pour filtrer tout le pilotage.</span>
+            </footer>
+          </article>
+        </section>
+
+        <!-- ===== RAPPORTS ===== -->
+        <section class="panel" data-panel-view="reports">
+          <div class="page-head">
+            <div>
+              <h1>Rapports</h1>
+              <p>Une lecture simple de la présence, de la ponctualité et du coût réel du travail.</p>
+            </div>
+            <div class="page-actions">
+              <label class="site-select report-period-select">
+                <svg class="icon"><use href="#i-calendar"/></svg>
+                <select id="report-period" aria-label="Période du rapport">
+                  <option value="week">Cette semaine</option>
+                  <option value="month">Ce mois</option>
+                </select>
+                <svg class="icon chevron"><use href="#i-chevron-down"/></svg>
+              </label>
+              <button class="btn btn-light" id="btn-report-export"><svg class="icon"><use href="#i-download"/></svg> Exporter</button>
+            </div>
+          </div>
+
+          <div class="report-kpis" id="report-kpis"></div>
+
+          <div class="report-grid">
+            <article class="card report-span-2">
+              <header class="card-head">
+                <div><h3>Présence &amp; ponctualité</h3><p id="report-chart-sub">Semaine en cours · tous les sites</p></div>
+                <div class="chart-legend"><span class="legend-dot"></span> Présence <span class="legend-line"></span> Objectif 95 %</div>
+              </header>
+              <div class="report-chart" id="report-chart"></div>
+            </article>
+
+            <article class="card">
+              <header class="card-head"><div><h3>Heures sup par site</h3><p>Répartition de la semaine</p></div></header>
+              <div class="report-bars" id="report-ot-sites"></div>
+            </article>
+
+            <article class="card">
+              <header class="card-head"><div><h3>Retards à surveiller</h3><p>Les écarts les plus importants</p></div></header>
+              <div class="report-list" id="report-late-list"></div>
+            </article>
+
+            <article class="card report-span-2">
+              <header class="card-head">
+                <div><h3>Journal d'audit</h3><p>Chaque pointage et chaque correction sont horodatés.</p></div>
+                <span class="live-pill small"><span class="pulse-dot"></span> Traçable</span>
+              </header>
+              <div class="audit-list" id="report-audit"></div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ===== CONFIGURATION ===== -->
+        <section class="panel" data-panel-view="settings">
+          <div class="page-head">
+            <div>
+              <h1>Configuration</h1>
+              <p>Personnalisez Wakhtu aux réalités de votre entreprise. Tout est conservé sur cet appareil.</p>
+            </div>
+            <div class="page-actions">
+              <button class="btn btn-light" id="btn-settings-open-setup"><svg class="icon"><use href="#i-edit"/></svg> Assistant de configuration</button>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <article class="card settings-card">
+              <header class="card-head"><div><h3>Identité de l'entreprise</h3><p>Le nom apparaît sur le kiosque, les exports et les messages.</p></div></header>
+              <form id="settings-identity-form" class="settings-form">
+                <div class="form-row">
+                  <label>Nom de l'entreprise<input type="text" name="company" id="settings-company" maxlength="40" required></label>
+                  <label>Secteur<select name="sector" id="settings-sector">
+                    <option>Commerce de détail</option>
+                    <option>Restauration</option>
+                    <option>Bâtiment &amp; chantiers</option>
+                    <option>Gardiennage &amp; sécurité</option>
+                    <option>Logistique &amp; transport</option>
+                    <option>Santé &amp; pharmacie</option>
+                    <option>Services &amp; conseil</option>
+                    <option>Autre</option>
+                  </select></label>
+                </div>
+                <div class="form-row">
+                  <label>Responsable<input type="text" name="manager" id="settings-manager" maxlength="40" required></label>
+                  <label>Fonction<input type="text" name="managerRole" id="settings-manager-role" maxlength="40" placeholder="Directeur général"></label>
+                </div>
+                <div class="settings-form-foot">
+                  <span class="settings-initials">Initiales : <strong id="settings-initials">TM</strong></span>
+                  <button class="btn btn-dark btn-sm" type="submit"><svg class="icon"><use href="#i-check"/></svg> Enregistrer</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card settings-card">
+              <header class="card-head"><div><h3>Pointage &amp; accès</h3><p>Photo de preuve, budget d'heures sup et code direction.</p></div></header>
+              <form id="settings-pointage-form" class="settings-form">
+                <label class="switch-row">
+                  <span><strong>Exiger la photo au pointage</strong><small>Après le code PIN. Si la caméra est absente, un portrait de secours est utilisé.</small></span>
+                  <input type="checkbox" name="photo" id="settings-photo">
+                  <span class="switch" aria-hidden="true"></span>
+                </label>
+                <div class="form-row">
+                  <label>Budget HS / semaine (FCFA)<input type="number" name="otBudget" id="settings-ot-budget" min="0" step="1000"></label>
+                  <label>Code direction (4 chiffres)<input type="text" name="code" id="settings-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" required></label>
+                </div>
+                <div class="settings-form-foot">
+                  <span class="settings-initials">Le code protège l'espace direction.</span>
+                  <button class="btn btn-dark btn-sm" type="submit"><svg class="icon"><use href="#i-check"/></svg> Enregistrer</button>
+                </div>
+              </form>
+            </article>
+
+            <article class="card settings-card settings-sites-card">
+              <header class="card-head"><div><h3>Vos sites</h3><p>Un seul site ou plusieurs : la vue reste consolidée.</p></div></header>
+              <div class="settings-sites" id="settings-sites"></div>
+              <div class="settings-add-site">
+                <input type="text" id="settings-new-site" maxlength="30" placeholder="Nom du nouveau site">
+                <input type="text" id="settings-new-site-manager" maxlength="40" placeholder="Responsable (optionnel)">
+                <button class="btn btn-dark btn-sm" id="btn-settings-add-site" type="button"><svg class="icon"><use href="#i-plus"/></svg> Ajouter</button>
+              </div>
+            </article>
+
+            <article class="card settings-card">
+              <header class="card-head"><div><h3>Données &amp; démo</h3><p>Exportez, sauvegardez ou repartez de zéro.</p></div></header>
+              <div class="settings-actions">
+                <button class="btn btn-light" id="btn-settings-export-json" type="button"><svg class="icon"><use href="#i-download"/></svg> Exporter les données</button>
+                <button class="btn btn-light" id="btn-settings-export-all" type="button"><svg class="icon"><use href="#i-wallet"/></svg> Exporter la pré-paie</button>
+                <button class="btn btn-danger-soft" id="btn-settings-reset" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Réinitialiser la démo</button>
+              </div>
+              <p class="settings-note"><svg class="icon"><use href="#i-shield"/></svg> Les données de démonstration sont fictives. Votre personnalisation reste sur cet appareil, dans le stockage local du navigateur.</p>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <div class="employee-controls" id="employee-controls" hidden>
+    <span class="employee-controls-brand"><svg class="icon"><use href="#i-logo"/></svg> <strong id="employee-company-name">Teranga Market</strong></span>
+    <span class="employee-demo-hint">Kiosque salarié · accès direction séparé</span>
+    <button class="btn btn-ghost-light btn-sm" id="btn-employee-exit" type="button"><svg class="icon"><use href="#i-logout"/></svg> Quitter le kiosque</button>
+  </div>
+</div>
+
+<!-- ==================== MODALES ==================== -->
+<div class="modal" id="modal-employee" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="emp-modal-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div id="employee-modal-body"></div>
+  </div>
+</div>
+
+<div class="modal" id="modal-access" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-narrow access-dialog" role="dialog" aria-modal="true" aria-labelledby="access-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <div class="access-head">
+      <span class="company-logo access-logo" id="access-company-logo">TM</span>
+      <div>
+        <span class="eyebrow dark">Espace direction</span>
+        <h2 id="access-title">Teranga Market</h2>
+      </div>
+    </div>
+    <p class="modal-sub" id="access-sub">Le pilotage est protégé. Entrez le code de votre entreprise, ou découvrez la démo avec les données de Teranga Market.</p>
+    <div class="access-points">
+      <span><svg class="icon"><use href="#i-building"/></svg> Multi-sites</span>
+      <span><svg class="icon"><use href="#i-camera"/></svg> Photo</span>
+      <span><svg class="icon"><use href="#i-wallet"/></svg> Pré-paie</span>
+    </div>
+    <form id="access-form" class="access-form">
+      <label>Code direction
+        <input type="password" id="access-code" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="••••" aria-describedby="access-hint">
+      </label>
+      <p class="access-hint" id="access-hint">Code de démo : <kbd id="access-demo-code">2026</kbd></p>
+      <p class="access-error" id="access-error" hidden></p>
+      <button class="btn btn-dark btn-block" type="submit"><svg class="icon"><use href="#i-lock"/></svg> Entrer dans l'espace direction</button>
+    </form>
+    <div class="access-actions">
+      <button class="btn btn-light btn-block" id="btn-access-demo" type="button"><svg class="icon"><use href="#i-play"/></svg> Découvrir avec la démo</button>
+      <button class="btn btn-light btn-block" id="btn-access-setup" type="button"><svg class="icon"><use href="#i-settings"/></svg> Configurer mon entreprise</button>
+      <button class="linklike access-reset" id="btn-access-reset" type="button"><svg class="icon"><use href="#i-refresh"/></svg> Réinitialiser la démo</button>
+    </div>
+    <p class="form-note"><svg class="icon"><use href="#i-shield"/></svg> Démo conceptuelle. Le code est fictif et rien n'est envoyé.</p>
+  </div>
+</div>
+
+<div class="modal" id="modal-setup" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-wide setup-dialog" role="dialog" aria-modal="true" aria-labelledby="setup-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Personnalisation</span>
+    <h2 id="setup-title">Votre entreprise, votre Wakhtu.</h2>
+    <p class="modal-sub">Le nom, les sites et le code direction s'appliquent immédiatement au kiosque, au tableau de bord et aux exports. La démo conserve 22 salariés fictifs pour vous montrer toutes les vues.</p>
+
+    <button class="setup-shortcut" id="btn-setup-demo" type="button">
+      <span class="setup-shortcut-logo">TM</span>
+      <span><strong>Charger Teranga Market</strong><small>3 sites · 22 employés · données de démonstration</small></span>
+      <svg class="icon"><use href="#i-arrow-right"/></svg>
+    </button>
+
+    <form id="setup-form" class="setup-form">
+      <section class="setup-section">
+        <h3><span>1</span> Identité</h3>
+        <div class="form-row">
+          <label>Nom de l'entreprise<input type="text" name="company" id="setup-company" maxlength="40" placeholder="Teranga Market" required></label>
+          <label>Secteur<select name="sector" id="setup-sector">
+            <option>Commerce de détail</option>
+            <option>Restauration</option>
+            <option>Bâtiment &amp; chantiers</option>
+            <option>Gardiennage &amp; sécurité</option>
+            <option>Logistique &amp; transport</option>
+            <option>Santé &amp; pharmacie</option>
+            <option>Services &amp; conseil</option>
+            <option>Autre</option>
+          </select></label>
+        </div>
+        <div class="form-row">
+          <label>Responsable<input type="text" name="manager" id="setup-manager" maxlength="40" placeholder="Moussa Ndiaye" required></label>
+          <label>Fonction<input type="text" name="managerRole" id="setup-manager-role" maxlength="40" placeholder="Directeur général"></label>
+        </div>
+      </section>
+
+      <section class="setup-section">
+        <h3><span>2</span> Sites</h3>
+        <p class="setup-help">Un site unique ou plusieurs points de vente : Wakhtu consolide tout dans la même vue. Les 22 salariés fictifs de la démo sont répartis automatiquement sur vos sites.</p>
+        <div class="site-inputs" id="setup-sites"></div>
+        <button class="btn btn-light btn-sm" id="btn-add-setup-site" type="button"><svg class="icon"><use href="#i-plus"/></svg> Ajouter un site</button>
+      </section>
+
+      <section class="setup-section">
+        <h3><span>3</span> Pointage &amp; accès</h3>
+        <label class="switch-row">
+          <span><strong>Exiger la photo au pointage</strong><small>Une preuve visuelle après le code PIN. Un portrait de secours est utilisé si la caméra manque.</small></span>
+          <input type="checkbox" name="photo" id="setup-photo" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+        <div class="form-row">
+          <label>Budget HS / semaine (FCFA)<input type="number" name="otBudget" id="setup-ot-budget" min="0" step="1000" value="40000"></label>
+          <label>Code direction (4 chiffres)<input type="text" name="code" id="setup-code" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" value="2026" required></label>
+        </div>
+      </section>
+
+      <div class="modal-actions">
+        <button class="btn btn-light" type="button" data-close-modal>Annuler</button>
+        <button class="btn btn-terra" type="submit"><svg class="icon"><use href="#i-check"/></svg> Créer mon espace</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-site" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-narrow" role="dialog" aria-modal="true" aria-labelledby="site-modal-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Nouveau point de présence</span>
+    <h2 id="site-modal-title">Ajouter un site.</h2>
+    <p class="modal-sub">Un site peut être une boutique, un entrepôt, un chantier ou une équipe mobile.</p>
+    <form id="site-form" class="settings-form">
+      <label>Nom du site<input type="text" name="name" maxlength="30" placeholder="Ex. : Rufisque" required></label>
+      <label>Responsable (optionnel)<input type="text" name="manager" maxlength="40" placeholder="Nom du responsable"></label>
+      <div class="modal-actions">
+        <button class="btn btn-light" type="button" data-close-modal>Annuler</button>
+        <button class="btn btn-dark" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Ajouter le site</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-kiosk-location" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-narrow" role="dialog" aria-modal="true" aria-labelledby="kiosk-location-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Réglage du kiosque</span>
+    <h2 id="kiosk-location-title">Lieu de pointage.</h2>
+    <p class="modal-sub">Le nom affiché sur le kiosque. Choisissez un site de l'entreprise, ou saisissez un lieu libre (boutique, chantier, entrepôt…).</p>
+    <form id="kiosk-location-form" class="settings-form">
+      <label>Site de l'entreprise
+        <select name="site" id="kiosk-location-site"></select>
+      </label>
+      <label>Ou nom libre du lieu
+        <input type="text" name="custom" id="kiosk-location-custom" maxlength="50" placeholder="Ex. : Boutique Sandaga, Chantier Mermoz">
+      </label>
+      <p class="form-note"><svg class="icon"><use href="#i-shield"/></svg> Le nom libre est prioritaire. Il reste sur cet appareil et n'altère pas les sites de la paie.</p>
+      <div class="modal-actions">
+        <button class="btn btn-light" type="button" id="btn-kiosk-location-default">Site par défaut</button>
+        <button class="btn btn-dark" type="submit"><svg class="icon"><use href="#i-check"/></svg> Enregistrer le lieu</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-add-employee" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-narrow" role="dialog" aria-modal="true" aria-labelledby="add-emp-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Nouvel employé</span>
+    <h2 id="add-emp-title">Ajouter à l'équipe.</h2>
+    <p class="modal-sub">Le salarié pourra pointer dès que son code à 4 chiffres est créé.</p>
+    <form id="add-employee-form" class="settings-form">
+      <div class="form-row">
+        <label>Nom complet<input type="text" name="name" maxlength="40" placeholder="Awa Ndiaye" required></label>
+        <label>Poste<input type="text" name="role" maxlength="40" placeholder="Vendeuse" required></label>
+      </div>
+      <div class="form-row">
+        <label>Site<select name="site" id="add-emp-site"></select></label>
+        <label>Contrat<select name="contract"><option>CDI</option><option>CDD</option><option>Stage</option><option>Prestataire</option></select></label>
+      </div>
+      <div class="form-row">
+        <label>Salaire mensuel (FCFA)<input type="number" name="salary" min="50000" step="5000" value="180000" required></label>
+        <label>Code PIN (4 chiffres)<input type="text" name="pin" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" placeholder="0000" required></label>
+      </div>
+      <div class="modal-actions">
+        <button class="btn btn-light" type="button" data-close-modal>Annuler</button>
+        <button class="btn btn-dark" type="submit"><svg class="icon"><use href="#i-plus"/></svg> Ajouter l'employé</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modal-pitch" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-wide" role="dialog" aria-modal="true" aria-labelledby="pitch-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Pitch de 90 secondes</span>
+    <h2 id="pitch-title">Le script que vous pouvez dire tel quel.</h2>
+    <p class="modal-sub">Pas de jargon. Une douleur, une preuve, une demande. Chronométrez-vous : 90 secondes suffisent.</p>
+    <div class="pitch-steps">
+      <div class="pitch-step"><span class="pitch-time">0:00</span><div><strong>Le hook</strong><p>« Au Sénégal, des milliers de PME paient encore leurs heures au cahier. Résultat : des heures sup oubliées, des litiges, et deux jours de paie perdus chaque mois. »</p></div></div>
+      <div class="pitch-step"><span class="pitch-time">0:15</span><div><strong>Le problème</strong><p>« Les solutions existantes demandent un badge, une empreinte ou un smartphone par employé. Ce n'est pas la réalité d'un magasin, d'un chantier ou d'une société de gardiennage. »</p></div></div>
+      <div class="pitch-step"><span class="pitch-time">0:35</span><div><strong>La solution</strong><p>« Wakhtu transforme n'importe quelle tablette en pointeuse. Code à 4 chiffres, QR, badge ou appel manqué. Hors-ligne. Les heures sup sont calculées selon la CCNI 2019 et exportées vers la paie. »</p></div></div>
+      <div class="pitch-step"><span class="pitch-time">0:55</span><div><strong>La preuve</strong><p>« Regardez : Awa pointe en deux secondes. Le réseau tombe ? Le kiosque continue. À 20 h, le DG reçoit le récap sur WhatsApp et valide. »</p></div></div>
+      <div class="pitch-step"><span class="pitch-time">1:10</span><div><strong>Le business</strong><p>« 9 900 FCFA par mois pour 15 employés. Pas de matériel. Un revenu récurrent, une acquisition par WhatsApp et par le terrain. »</p></div></div>
+      <div class="pitch-step"><span class="pitch-time">1:25</span><div><strong>La demande</strong><p>« Nous cherchons 20 PME pilotes à Dakar et Thiès pour 30 jours gratuits. Si vous connaissez un dirigeant, je prends le contact. »</p></div></div>
+    </div>
+    <div class="modal-actions">
+      <button class="btn btn-light" id="btn-copy-pitch"><svg class="icon"><use href="#i-download"/></svg> Copier le script</button>
+      <button class="btn btn-terra" data-open-app="dashboard">Lancer la démo <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="modal-contact" aria-hidden="true">
+  <div class="modal-backdrop" data-close-modal></div>
+  <div class="modal-dialog modal-narrow" role="dialog" aria-modal="true" aria-labelledby="contact-title">
+    <button class="modal-close" data-close-modal aria-label="Fermer"><svg class="icon"><use href="#i-x"/></svg></button>
+    <span class="eyebrow dark">Parler à un humain</span>
+    <h2 id="contact-title">Votre équipe, vos horaires.<br>On s'occupe du reste.</h2>
+    <p class="modal-sub">Laissez un contact : on vous rappelle sous 24 h pour une démo de 20 minutes. Dans cette démo, le formulaire ne stocke rien.</p>
+    <form class="contact-form" id="contact-form">
+      <div class="form-row">
+        <label>Nom complet<input type="text" name="name" placeholder="Awa Ndiaye" required></label>
+        <label>Entreprise<input type="text" name="company" placeholder="Teranga Market" required></label>
+      </div>
+      <div class="form-row">
+        <label>Téléphone / WhatsApp<input type="tel" name="phone" placeholder="77 000 00 00" required></label>
+        <label>Effectif<select name="size"><option>1 à 15</option><option selected>16 à 50</option><option>51 à 150</option><option>150+</option></select></label>
+      </div>
+      <label>Ce qui vous bloque aujourd'hui<textarea name="message" rows="3" placeholder="Ex. : je gère 3 boutiques et je refais la paie chaque fin de mois…"></textarea></label>
+      <button class="btn btn-dark btn-block" type="submit">Demander ma démo <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+      <p class="form-note"><svg class="icon"><use href="#i-lock"/></svg> Démo conceptuelle : aucune donnée n'est envoyée ni conservée.</p>
+    </form>
+  </div>
+</div>
+
+<div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
