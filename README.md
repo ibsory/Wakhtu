@@ -2,6 +2,8 @@
 
 **Chaque heure compte. Faites-la compter.**
 
+![Wakhtu — accueil](assets/accueil.jpg)
+
 Wakhtu est une démo interactive de pointage, de suivi des heures et de pré-paie pour les PME sénégalaises. Elle fonctionne entièrement dans le navigateur : aucun serveur, aucune installation, aucune donnée envoyée.
 
 La démo montre deux espaces réellement séparés :
@@ -21,10 +23,27 @@ La démo fonctionne hors-ligne. Les données opérationnelles sont fictives et r
 
 ## Dépôt et démo en ligne
 
-- **Code source** : [github.com/ibsory/wakhtu](https://github.com/ibsory/wakhtu)
-- **Démo publiée** : [ibsory.github.io/wakhtu](https://ibsory.github.io/wakhtu/)
+- **Code source** : [github.com/ibsory/Wakhtu](https://github.com/ibsory/Wakhtu)
+- **Démo publiée** : [ibsory.github.io/Wakhtu](https://ibsory.github.io/Wakhtu/)
 
 GitHub Pages sert uniquement des fichiers statiques : la démo en ligne fonctionne exactement comme la version locale, sans serveur et sans transmission de données.
+
+## Publier sur GitHub Pages
+
+Le projet est 100 % statique, sans build ni dépendance.
+
+1. **Settings** → **Pages**
+2. **Source** : `Deploy from a branch`
+3. **Branch** : `main`, dossier `/ (root)`
+4. **Save**
+
+Le site est disponible à l'adresse `https://ibsory.github.io/Wakhtu/` après une à deux minutes.
+
+## Aperçu
+
+| Kiosque salarié | Tableau de bord direction |
+|---|---|
+| ![Kiosque de pointage](assets/kiosque.jpg) | ![Tableau de bord](assets/tableau-de-bord.jpg) |
 
 ## Heure réelle de Dakar
 
