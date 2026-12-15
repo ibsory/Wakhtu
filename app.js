@@ -23,30 +23,45 @@ const EMPLOYEES = [
   { id: 'mariama-cisse', name: 'Mariama Cissé', role: 'Comptable', site: 'Plateau', pin: '5678', status: 'present', checkIn: '07:49', checkOut: null, otWeek: 0, salary: 320000, contract: 'CDI', since: 'mai 2019' },
   { id: 'ndeye-seck', name: 'Ndeye Seck', role: 'Assistante RH', site: 'Plateau', pin: '6789', status: 'present', checkIn: '08:04', checkOut: null, otWeek: 1, salary: 240000, contract: 'CDI', since: 'février 2023' },
   { id: 'babacar-sy', name: 'Babacar Sy', role: 'Chauffeur', site: 'Plateau', pin: '7890', status: 'present', checkIn: '07:40', checkOut: null, otWeek: 2, salary: 190000, contract: 'CDI', since: 'novembre 2019' },
-  { id: 'adama-traore', name: 'Adama Traoré', role: 'Stagiaire', site: 'Plateau', pin: '8901', status: 'late', checkIn: '08:10', checkOut: null, otWeek: 0, salary: 100000, contract: 'Stage', since: 'octobre 2026' },
+  { id: 'adama-traore', name: 'Adama Traoré', role: 'Stagiaire', site: 'Plateau', pin: '8901', status: 'late', checkIn: '08:10', checkOut: null, otWeek: 0, salary: 100000, contract: 'Stage', since: 'octobre 2026', until: 'mars 2027' },
   { id: 'alioune-ndour', name: 'Alioune Ndour', role: 'Agent de sécurité', site: 'Plateau', pin: '9012', status: 'present', checkIn: '06:00', checkOut: null, otWeek: 3, salary: 170000, contract: 'CDI', since: 'avril 2020' },
   { id: 'aminata-ba', name: 'Aminata Ba', role: 'Vendeuse', site: 'Almadies', pin: '1357', status: 'present', checkIn: '07:55', checkOut: null, otWeek: 1, salary: 180000, contract: 'CDI', since: 'juillet 2021' },
-  { id: 'cheikh-gueye', name: 'Cheikh Gueye', role: 'Livreur', site: 'Almadies', pin: '2468', status: 'late', checkIn: '08:26', checkOut: null, otWeek: 1.5, salary: 175000, contract: 'CDD', since: 'janvier 2024' },
+  { id: 'cheikh-gueye', name: 'Cheikh Gueye', role: 'Livreur', site: 'Almadies', pin: '2468', status: 'late', checkIn: '08:26', checkOut: null, otWeek: 1.5, salary: 175000, contract: 'CDD', since: 'janvier 2024', until: 'décembre 2026' },
   { id: 'aissatou-camara', name: 'Aïssatou Camara', role: 'Vendeuse', site: 'Almadies', pin: '3579', status: 'present', checkIn: '08:01', checkOut: null, otWeek: 0, salary: 180000, contract: 'CDI', since: 'août 2022' },
   { id: 'sokhna-mbaye', name: 'Sokhna Mbaye', role: 'Caissière', site: 'Almadies', pin: '4680', status: 'present', checkIn: '07:59', checkOut: null, otWeek: 0.5, salary: 190000, contract: 'CDI', since: 'mars 2023' },
   { id: 'ndiasse-dieng', name: 'Ndiasse Dieng', role: 'Vendeur', site: 'Almadies', pin: '5791', status: 'leave', checkIn: null, checkOut: null, otWeek: 0, salary: 180000, contract: 'CDI', since: 'juin 2021' },
   { id: 'mamadou-kane', name: 'Mamadou Kane', role: 'Responsable site', site: 'Almadies', pin: '6802', status: 'present', checkIn: '07:42', checkOut: null, otWeek: 1, salary: 300000, contract: 'CDI', since: 'février 2019' },
-  { id: 'khady-faye', name: 'Khady Faye', role: 'Vendeuse', site: 'Thiès', pin: '7913', status: 'absent', checkIn: null, checkOut: null, otWeek: 0, salary: 180000, contract: 'CDD', since: 'septembre 2024' },
+  { id: 'khady-faye', name: 'Khady Faye', role: 'Vendeuse', site: 'Thiès', pin: '7913', status: 'absent', checkIn: null, checkOut: null, otWeek: 0, salary: 180000, contract: 'CDD', since: 'septembre 2024', until: 'septembre 2027' },
   { id: 'abdoulaye-sarr', name: 'Abdoulaye Sarr', role: 'Technicien', site: 'Thiès', pin: '8024', status: 'present', checkIn: '07:57', checkOut: null, otWeek: 1, salary: 220000, contract: 'CDI', since: 'décembre 2020' },
-  { id: 'modou-thiam', name: 'Modou Thiam', role: 'Livreur', site: 'Thiès', pin: '9135', status: 'late', checkIn: '08:12', checkOut: null, otWeek: 1.5, salary: 175000, contract: 'CDD', since: 'mai 2023' },
+  { id: 'modou-thiam', name: 'Modou Thiam', role: 'Livreur', site: 'Thiès', pin: '9135', status: 'late', checkIn: '08:12', checkOut: null, otWeek: 1.5, salary: 175000, contract: 'CDD', since: 'mai 2023', until: 'mai 2027' },
   { id: 'lamine-kone', name: 'Lamine Koné', role: 'Magasinier', site: 'Thiès', pin: '1246', status: 'absent', checkIn: null, checkOut: null, otWeek: 0, salary: 200000, contract: 'CDI', since: 'octobre 2021' },
   { id: 'coumba-niang', name: 'Coumba Niang', role: 'Vendeuse', site: 'Thiès', pin: '2357', status: 'present', checkIn: '08:03', checkOut: null, otWeek: 0.5, salary: 180000, contract: 'CDI', since: 'avril 2022' },
-  { id: 'samba-gaye', name: 'Samba Gaye', role: 'Manutentionnaire', site: 'Thiès', pin: '3468', status: 'absent', checkIn: null, checkOut: null, otWeek: 0, salary: 160000, contract: 'CDD', since: 'janvier 2025', noSmartphone: true },
+  { id: 'samba-gaye', name: 'Samba Gaye', role: 'Manutentionnaire', site: 'Thiès', pin: '3468', status: 'absent', checkIn: null, checkOut: null, otWeek: 0, salary: 160000, contract: 'CDD', since: 'janvier 2025', until: 'janvier 2027', noSmartphone: true },
   { id: 'awa-ndiaye', name: 'Awa Ndiaye', role: 'Caissière', site: 'Plateau', pin: '4579', status: 'present', checkIn: '07:51', checkOut: null, otWeek: 1, salary: 190000, contract: 'CDI', since: 'novembre 2022' }
 ];
 
 const AVATAR_COLORS = ['terra', 'gold', 'green', 'blue', 'mocha', 'red'];
 
+const DEMO_PHONES = [
+  '+221 77 512 34 08', '+221 76 843 21 56', '+221 78 129 47 90', '+221 70 634 82 15',
+  '+221 77 208 93 41', '+221 76 351 76 02', '+221 78 947 10 63', '+221 77 086 52 37',
+  '+221 70 415 68 29', '+221 76 729 34 81', '+221 78 563 90 14', '+221 77 341 27 65',
+  '+221 76 095 48 72', '+221 70 872 16 39', '+221 78 234 59 06', '+221 77 618 73 25',
+  '+221 76 402 85 91', '+221 78 750 21 48', '+221 70 129 64 83', '+221 77 983 40 17',
+  '+221 76 516 09 54', '+221 78 347 62 90'
+];
+
 EMPLOYEES.forEach((emp, i) => {
   emp.avatarClass = AVATAR_COLORS[i % AVATAR_COLORS.length];
   emp.initials = emp.name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
-  emp.phone = `+221 77 ${String(120 + i).padStart(3, '0')} ${String(10 + i).padStart(2, '0')} ${String(20 + i).padStart(2, '0')}`;
+  emp.phone = DEMO_PHONES[i % DEMO_PHONES.length];
 });
+
+function contractLine(emp) {
+  return emp.until
+    ? `${emp.contract} · jusqu'au ${emp.until}`
+    : `${emp.contract} · depuis ${emp.since}`;
+}
 
 const INITIAL_EVENTS = [
   { id: 'ev1', name: 'Awa Diop', kind: 'in', time: '07:58', site: 'Plateau' },
@@ -242,8 +257,33 @@ function dakarWeekdayIndex(date = new Date()) {
   return map[dakarParts(date).weekday] ?? 0;
 }
 
-/* Horloge unique de l'application : l'instant réel. */
-function demoNow() { return new Date(); }
+/* La démo rejoue une journée de vendredi. Le scénario reste lisible même
+   si on l'ouvre un dimanche à 2 h du matin : les arrivées du matin sont
+   déjà passées, et l'horloge réelle de Dakar reste affichée sur le kiosque. */
+const SCENARIO_WEEKDAY = 4;
+const SCENARIO_OPEN_MIN = 8 * 60 + 32;
+
+function scenarioBase() {
+  const now = new Date();
+  const back = (dakarWeekdayIndex(now) - SCENARIO_WEEKDAY + 7) % 7;
+  const day = new Date(now.getTime() - back * 86400000);
+  const d = dakarParts(day);
+  const real = dakarParts(now);
+  const realMin = real.hour * 60 + real.minute;
+  const daytime = realMin >= SCENARIO_OPEN_MIN && realMin < 20 * 60;
+  const hour = daytime ? real.hour : Math.floor(SCENARIO_OPEN_MIN / 60);
+  const minute = daytime ? real.minute : SCENARIO_OPEN_MIN % 60;
+  return new Date(Date.UTC(d.year, d.month - 1, d.day, hour, minute, 0));
+}
+
+const SCENARIO_BASE = scenarioBase();
+const SCENARIO_BOOT = Date.now();
+
+/* Horloge du scénario : figée au vendredi de la semaine, puis avance en direct. */
+function demoNow() { return new Date(SCENARIO_BASE.getTime() + (Date.now() - SCENARIO_BOOT)); }
+
+/* Horloge réelle de Dakar, affichée en complément sur le kiosque. */
+function realNow() { return new Date(); }
 
 function pad(n) { return String(n).padStart(2, '0'); }
 
@@ -272,7 +312,7 @@ function formatDateShort(date) {
   return SHORT_DATE_FMT.format(date);
 }
 
-function greetingWord(date = new Date()) {
+function greetingWord(date = demoNow()) {
   const h = dakarParts(date).hour;
   if (h < 12) return 'Bonjour';
   if (h < 18) return 'Bon après-midi';
@@ -297,7 +337,7 @@ function minToLabel(minutes) {
 }
 
 function fmt(n) {
-  return new Intl.NumberFormat('fr-FR').format(Math.round(n));
+  return new Intl.NumberFormat('fr-FR').format(Math.round(n)).replace(/\u202F/g, '\u00A0');
 }
 
 function fmtHours(n) {
@@ -783,9 +823,14 @@ function renderSites() {
 
 function reportSeries(m) {
   if (state.reportPeriod === 'month') {
-    return { labels: ['S1', 'S2', 'S3', 'S4'], values: [84, 88, 87, m.rate], target: 95 };
+    const today = m.rate;
+    return {
+      labels: ['S1', 'S2', 'S3', 'S4'],
+      values: [today - 4, today - 2, today + 1, today].map((v) => Math.max(0, Math.min(100, v))),
+      target: 95
+    };
   }
-  return { labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], values: [88, 92, 90, 85, m.rate], target: 95 };
+  return { labels: ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'], values: weekValues(m), target: 95 };
 }
 
 function renderReportChart(m) {
@@ -841,14 +886,14 @@ function renderReports() {
   const ot = monthly ? m.ot * 4 : m.ot;
   const otCost = monthly ? m.otCost * 4 : m.otCost;
   const onTime = m.rows.filter((e) => e.status === 'present').length;
-  const punctuality = m.active ? Math.round((onTime / m.active) * 100) : 0;
-  const payroll = m.rows.reduce((sum, e) => sum + e.salary + (monthly ? monthlyOtCost(e) : weeklyOtCost(e.otWeek, hourlyRate(e))), 0);
+  const punctuality = m.present ? Math.round((onTime / m.present) * 100) : 0;
+  const payroll = m.rows.reduce((sum, e) => sum + e.salary + monthlyOtCost(e), 0);
 
   kpis.innerHTML = [
-    { icon: 'i-users', tone: 'green', label: 'Taux de présence', value: `${m.rate}%`, sub: `${m.present}/${m.total} présents`, trend: `${m.leave} en congé` },
+    { icon: 'i-users', tone: 'green', label: 'Taux de présence', value: `${m.rate}%`, sub: `${m.present}/${m.active} actifs`, trend: `${m.leave} en congé` },
     { icon: 'i-check-circle', tone: 'blue', label: 'Ponctualité', value: `${punctuality}%`, sub: `${onTime} à l'heure`, trend: `${m.late} retard${m.late > 1 ? 's' : ''}` },
     { icon: 'i-clock', tone: 'amber', label: monthly ? 'Heures sup / mois' : 'Heures sup / sem.', value: fmtHours(ot), sub: `${fmt(otCost)} FCFA`, trend: 'CCNI 2019' },
-    { icon: 'i-wallet', tone: 'terra', label: 'Pré-paie projetée', value: `${fmt(payroll)} FCFA`, sub: monthly ? 'base + HS du mois' : 'base + HS de la semaine', trend: 'exportable' }
+    { icon: 'i-wallet', tone: 'terra', label: 'Pré-paie projetée', value: `${fmt(payroll)} FCFA`, sub: 'base + HS du mois', trend: 'exportable' }
   ].map((k) => `<article class="report-kpi">
     <span class="report-kpi-icon ${k.tone}"><svg class="icon"><use href="#${k.icon}"/></svg></span>
     <div><span class="report-kpi-label">${k.label}</span><strong>${k.value}</strong><span class="report-kpi-sub">${k.sub}</span></div>
@@ -1191,17 +1236,20 @@ function exportReport() {
 
 function renderDashboard() {
   const m = metrics();
-  const date = formatDateLong(new Date());
+  const date = formatDateLong(demoNow());
   const greeting = $('#greeting');
   if (greeting) greeting.textContent = `${greetingWord()} ${company.manager} 👋`;
   const sub = $('#dashboard-sub');
   if (sub) sub.textContent = `${date}. ${m.late} retard${m.late > 1 ? 's' : ''} à surveiller · ${m.absent} absence${m.absent > 1 ? 's' : ''}.`;
 
   const topDate = $('#topbar-date');
-  if (topDate) topDate.textContent = formatDateShort(new Date());
+  if (topDate) topDate.textContent = formatDateShort(demoNow());
+
+  const scenario = $('#scenario-pill');
+  if (scenario) scenario.textContent = `Scénario · ${formatTime(demoNow())}`;
 
   const kpiPresent = $('#kpi-present');
-  if (kpiPresent) kpiPresent.innerHTML = `${m.present} <span>/ ${m.total}</span>`;
+  if (kpiPresent) kpiPresent.innerHTML = `${m.present} <span>/ ${m.active}</span>`;
   const kpiPresentSub = $('#kpi-present-sub');
   if (kpiPresentSub) kpiPresentSub.textContent = `${m.leave} en congé · ${m.rate} % de présence`;
   const kpiPresentTrend = $('#kpi-present-trend');
@@ -1215,7 +1263,10 @@ function renderDashboard() {
     kpiLateSub.textContent = severe ? `dont ${severe} de plus de 15 min` : 'tous dans la tolérance';
   }
   const kpiLateTrend = $('#kpi-late-trend');
-  if (kpiLateTrend) kpiLateTrend.textContent = m.late > 0 ? '+1 vs hier' : 'Sous contrôle';
+  if (kpiLateTrend) {
+    const delta = m.rate - weekValues(m)[3];
+    kpiLateTrend.textContent = delta === 0 ? 'Stable vs hier' : `${delta > 0 ? '+' : '−'}${Math.abs(delta)} pt vs hier`;
+  }
 
   const kpiAbsent = $('#kpi-absent');
   if (kpiAbsent) kpiAbsent.textContent = m.absent;
@@ -1236,10 +1287,16 @@ function renderDashboard() {
   renderInsight(m);
 }
 
+function weekValues(m) {
+  const today = m ? m.rate : metrics().rate;
+  return [today - 3, today + 2, today - 1, today + 1, today]
+    .map((v) => Math.max(0, Math.min(100, v)));
+}
+
 function renderChart(m) {
   const el = $('#week-chart');
   if (!el) return;
-  const values = [88, 92, 90, 85, m.rate];
+  const values = weekValues(m);
   const labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
   const W = 560, H = 200, left = 34, right = 12, top = 20, bottom = 26;
   const plotW = W - left - right, plotH = H - top - bottom;
@@ -1360,24 +1417,24 @@ function renderAlerts(m) {
   const items = [];
 
   if (severe.length) {
-    items.push({ dot: 'red', title: `${severe.length} retard${severe.length > 1 ? 's' : ''} de plus de 15 min`, sub: severe.map((e) => e.name.split(' ')[0]).join(', ') });
+    items.push({ dot: 'red', title: `${severe.length} retard${severe.length > 1 ? 's' : ''} de plus de 15 min`, sub: severe.map((e) => e.name.split(' ')[0]).join(', '), action: 'team-late' });
   } else if (m.late) {
-    items.push({ dot: 'amber', title: `${m.late} retard${m.late > 1 ? 's' : ''} dans la tolérance`, sub: 'Aucune action urgente' });
+    items.push({ dot: 'amber', title: `${m.late} retard${m.late > 1 ? 's' : ''} dans la tolérance`, sub: 'Aucune action urgente', action: 'team-late' });
   }
   if (absent.length) {
-    items.push({ dot: 'red', title: `${absent.length} absence${absent.length > 1 ? 's' : ''} non justifiée${absent.length > 1 ? 's' : ''}`, sub: absent.map((e) => e.name.split(' ')[0]).join(', ') });
+    items.push({ dot: 'red', title: `${absent.length} absence${absent.length > 1 ? 's' : ''} non justifiée${absent.length > 1 ? 's' : ''}`, sub: absent.map((e) => e.name.split(' ')[0]).join(', '), action: 'team-absent' });
   }
   if (m.otCost > 0) {
-    items.push({ dot: 'amber', title: `${fmt(m.otCost)} FCFA d'heures sup`, sub: 'À valider avant la paie' });
+    items.push({ dot: 'amber', title: `${fmt(m.otCost)} FCFA d'heures sup`, sub: 'À valider avant la paie', action: 'payroll' });
   }
   const offlineSite = SITES[SITES.length - 1]?.name || 'Kiosque';
-  items.push({ dot: 'green', title: `Kiosque ${offlineSite} hors-ligne`, sub: `${state.pendingSync} pointage${state.pendingSync > 1 ? 's' : ''} en attente · conservé${state.pendingSync > 1 ? 's' : ''}` });
+  items.push({ dot: 'green', title: `Kiosque ${offlineSite} hors-ligne`, sub: `${state.pendingSync} pointage${state.pendingSync > 1 ? 's' : ''} en attente · conservé${state.pendingSync > 1 ? 's' : ''}`, action: 'sync' });
 
-  list.innerHTML = items.slice(0, 4).map((a) => `<div class="alert-item">
+  list.innerHTML = items.slice(0, 4).map((a) => `<button type="button" class="alert-item" data-alert-action="${a.action}">
     <span class="alert-dot ${a.dot}"></span>
     <div class="alert-body"><strong>${a.title}</strong><span>${a.sub}</span></div>
     <svg class="icon"><use href="#i-chevron-right"/></svg>
-  </div>`).join('');
+  </button>`).join('');
 
   const count = $('#alerts-count');
   if (count) count.textContent = items.length;
@@ -1492,7 +1549,7 @@ function renderPayroll() {
     return `<tr data-employee="${e.id}">
       <td><div class="emp-cell">
         ${avatarMarkup(e, 'emp-avatar')}
-        <span class="emp-name"><strong>${escapeHtml(e.name)}</strong><span>${escapeHtml(e.contract)} · depuis ${escapeHtml(e.since)}</span></span>
+        <span class="emp-name"><strong>${escapeHtml(e.name)}</strong><span>${escapeHtml(contractLine(e))}</span></span>
       </div></td>
       <td><span class="site-chip"><svg class="icon"><use href="#i-pin"/></svg> ${e.site}</span></td>
       <td class="num">${fmt(e.salary)}</td>
@@ -1553,7 +1610,7 @@ function renderKiosk() {
   }
 
   const dateEl = $('#kiosk-date');
-  if (dateEl) dateEl.textContent = formatDateLong(new Date());
+  if (dateEl) dateEl.textContent = formatDateLong(demoNow());
 
   const dots = $$('#kiosk-dots i');
   dots.forEach((dot, i) => dot.classList.toggle('filled', i < state.kioskInput.length));
@@ -1605,23 +1662,28 @@ function minToTime(minutes) {
 }
 
 function tickClock() {
-  const p = dakarParts();
-  const now = new Date();
+  const scenario = demoNow();
+  const p = dakarParts(scenario);
+  const real = dakarParts(realNow());
   const clock = $('#kiosk-clock');
   if (clock) clock.innerHTML = `${pad(p.hour)}:${pad(p.minute)}<span>:${pad(p.second)}</span>`;
   const dateEl = $('#kiosk-date');
   if (dateEl) {
-    const label = formatDateLong(now);
+    const label = formatDateLong(scenario);
     if (dateEl.textContent !== label) dateEl.textContent = label;
   }
+  const realClock = $('#real-clock');
+  if (realClock) realClock.textContent = `${pad(real.hour)}:${pad(real.minute)}`;
   const miniClock = $('#mini-clock');
   if (miniClock) miniClock.textContent = `${pad(p.hour)}:${pad(p.minute)}`;
   const miniDate = $('#mini-date');
   if (miniDate) {
-    const label = MINI_DATE_FMT.format(now);
+    const label = MINI_DATE_FMT.format(scenario);
     const pretty = label.charAt(0).toUpperCase() + label.slice(1);
     if (miniDate.textContent !== pretty) miniDate.textContent = pretty;
   }
+  const scenarioPill = $('#scenario-pill');
+  if (scenarioPill) scenarioPill.textContent = `Scénario · ${pad(p.hour)}:${pad(p.minute)}`;
 }
 
 function setKioskInput(value) {
@@ -1734,7 +1796,7 @@ function showActionOverlay(emp, action) {
       <div><h3>${greetingWord()} ${escapeHtml(emp.name.split(' ')[0])}</h3><p>${escapeHtml(emp.role)} · ${escapeHtml(emp.site)}</p></div>
       <span class="action-state ${action}">${stateLabel}</span>
     </div>
-    <div class="action-location"><svg class="icon"><use href="#i-building"/></svg> Lieu de pointage · <strong>${escapeHtml(kioskLocationName())}</strong><span>Heure de Dakar</span></div>
+    <div class="action-location"><svg class="icon"><use href="#i-building"/></svg> Site de rattachement · <strong>${escapeHtml(emp.site)}</strong><span>Heure de Dakar</span></div>
     <p class="action-question">${copy.title}</p>
     <p class="action-hint">${copy.hint}</p>
     <button class="action-primary ${action}" type="button" data-kiosk-confirm="${action}">
@@ -1881,7 +1943,7 @@ function showOverlay(emp, kind, now) {
     <p class="success-kicker ${ringClass ? 'warn' : ''}">${kicker}</p>
     <h3>${title}</h3>
     <p class="success-time">${timeLine}<span class="success-tz"><svg class="icon"><use href="#i-clock"/></svg> Heure de Dakar · GMT</span></p>
-    <p class="success-location"><svg class="icon"><use href="#i-building"/></svg> ${escapeHtml(kioskLocationName())}</p>
+    <p class="success-location"><svg class="icon"><use href="#i-building"/></svg> ${escapeHtml(emp.site)}</p>
     <p class="success-note">${note}</p>
     <button class="btn btn-dark success-done" type="button" data-close-success><svg class="icon"><use href="#i-check"/></svg> Terminer</button>
     <p class="success-auto">Fermeture automatique dans 12 secondes.</p>
@@ -2304,7 +2366,7 @@ function skipPhoto() {
 
 function weekData(emp) {
   const labels = ['Lun', 'Mar', 'Mer', 'Jeu', 'Ven'];
-  const todayIdx = dakarWeekdayIndex();
+  const todayIdx = dakarWeekdayIndex(demoNow());
   return labels.map((label, i) => {
     if (i > todayIdx) return { label, in: '—', out: '—', future: true, today: false };
     if (i === todayIdx) return { label, in: emp.checkIn || '—', out: emp.checkOut || '—', future: false, today: true };
@@ -2341,6 +2403,7 @@ function openEmployee(id) {
       <div class="emp-fact"><span>Téléphone</span><strong>${emp.phone}</strong></div>
       <div class="emp-fact"><span>Contrat</span><strong>${emp.contract}</strong></div>
       <div class="emp-fact"><span>Ancienneté</span><strong>Depuis ${emp.since}</strong></div>
+      ${emp.until ? `<div class="emp-fact"><span>Fin de contrat</span><strong>${emp.until}</strong></div>` : ''}
       <div class="emp-fact"><span>Taux horaire</span><strong>${fmt(hourlyRate(emp))} FCFA</strong></div>
       <div class="emp-fact"><span>Heures sup / sem.</span><strong>${emp.otWeek ? fmtHours(emp.otWeek) : '—'}</strong></div>
       <div class="emp-fact"><span>Arrivée du jour</span><strong>${emp.checkIn || '—'}${late ? ` (+${late} min)` : ''}</strong></div>
@@ -2409,7 +2472,7 @@ function downloadCsv(filename, rows) {
 }
 
 function fileDate() {
-  const p = dakarParts();
+  const p = dakarParts(demoNow());
   return `${p.year}-${pad(p.month)}-${pad(p.day)}`;
 }
 
@@ -2534,6 +2597,19 @@ function resetDemo() {
 
 function bindEvents() {
   document.addEventListener('click', (e) => {
+    const alert = e.target.closest('[data-alert-action]');
+    if (alert) {
+      e.preventDefault();
+      const action = alert.dataset.alertAction;
+      if (action === 'sync') { syncKiosks(); return; }
+      if (action === 'payroll') { setPanel('payroll'); setHash('#demo/payroll'); return; }
+      if (action === 'team-late' || action === 'team-absent') {
+        state.teamFilter = action === 'team-late' ? 'late' : 'absent';
+        setPanel('team');
+        setHash('#demo/team');
+        return;
+      }
+    }
     const open = e.target.closest('[data-open-app]');
     if (open) {
       e.preventDefault();

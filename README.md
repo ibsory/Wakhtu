@@ -45,17 +45,15 @@ Le site est disponible à l'adresse `https://ibsory.github.io/Wakhtu/` après un
 |---|---|
 | ![Kiosque de pointage](assets/kiosque.jpg) | ![Tableau de bord](assets/tableau-de-bord.jpg) |
 
-## Heure réelle de Dakar
+## Horloge de scénario et heure réelle de Dakar
 
-Le kiosque affiche l'heure locale réelle de Dakar (fuseau `Africa/Dakar`, GMT), la date du jour et le service de référence (08:00 – 17:00). Chaque pointage — arrivée, départ, appel manqué, correction — est horodaté avec cette même horloge. Aucune heure figée n'est utilisée.
-
-Les chiffres de présence et d'heures sup déjà présents dans la démo forment un instantané de démonstration. Les nouveaux pointages, eux, sont enregistrés à l'heure réelle.
+La démo rejoue une journée de vendredi à 08:32 pour que les données restent cohérentes quelle que soit l'heure d'ouverture. Le kiosque affiche cette heure de scénario et, juste en dessous, l'horloge réelle de Dakar (fuseau `Africa/Dakar`, GMT). Chaque pointage — arrivée, départ, appel manqué, correction — est horodaté avec l'heure du scénario. Si vous ouvrez la démo un dimanche à 3 h du matin, vous ne verrez donc pas des arrivées dans le futur.
 
 ## Le kiosque en un coup d'œil
 
-- **Horloge de Dakar** : l'heure et la date réelles, avec la mention « Heure de Dakar · GMT ».
+- **Horloge de Dakar** : l'heure du scénario, la date et l'horloge réelle en complément, avec la mention « Heure de Dakar · GMT ».
 - **Étapes lisibles** : `Code` → `Photo` → `Confirmé`, pour que le salarié sache toujours où il en est.
-- **Lieu de pointage** : le site, la boutique ou l'entrepôt est affiché en permanence et repris dans la confirmation.
+- **Lieu du kiosque** : le site, la boutique ou l'entrepôt est affiché en permanence ; la confirmation rappelle le site de rattachement du salarié.
 - **Clavier large** : chiffres, effacement, `OK`, et un lien d'assistance si le code est oublié.
 - **Confirmation explicite** : le kiosque ne valide jamais un pointage sans un clic sur **Pointer mon arrivée** ou **Dépointer maintenant**.
 
@@ -65,9 +63,9 @@ Les chiffres de présence et d'heures sup déjà présents dans la démo forment
 |---|---|---|---|
 | 0:00 | Accueil | Montrez la promesse et les deux espaces | « Une tablette suffit. Pas de badge, pas de smartphone, pas d'internet. » |
 | 0:40 | Accueil → Salarié | Ouvrez le kiosque | « Le salarié ne voit que le kiosque. Le reste est réservé à la direction. » |
-| 1:00 | Kiosque | Tapez `7913`, puis **Pointer mon arrivée** | Khady pointe en retard. Le kiosque affiche l'heure de Dakar, les étapes Code → Photo → Confirmé, puis attend **Pointer mon arrivée**. |
+| 1:00 | Kiosque | Tapez `7913`, puis **Pointer mon arrivée** | Khady pointe en retard. Le kiosque affiche l'heure du scénario, les étapes Code → Photo → Confirmé, puis attend **Pointer mon arrivée**. |
 | 1:40 | Kiosque | Cliquez sur la puce **Samba Gaye** | « Samba n'a pas de smartphone. L'appel manqué suffit. » |
-| 2:00 | Kiosque | Tapez `1234`, puis **Dépointer maintenant** | Awa pointe son départ. Le kiosque calcule les heures travaillées avec l'heure réelle de Dakar. |
+| 2:00 | Kiosque | Tapez `1234`, puis **Dépointer maintenant** | Awa pointe son départ. Le kiosque calcule les heures travaillées avec l'heure du scénario. |
 | 2:20 | Accueil → Direction | Entrez `2026` ou cliquez sur **Découvrir avec la démo** | « La direction retrouve la vue consolidée. » |
 | 2:50 | Tableau de bord | Montrez les KPI, le flux live, l'alerte heures sup | « Tout est recalculé en direct, site par site. » |
 | 3:30 | Sites | Ouvrez un site, filtrez, lancez son kiosque | « Un site ou dix sites : la même vue, consolidée. » |
@@ -105,11 +103,11 @@ Le clavier physique fonctionne : chiffres, `Entrée`, `Retour arrière`. `Échap
 Quand l'option est activée :
 
 1. Le salarié saisit son code PIN.
-2. Le kiosque reconnaît l'identité et affiche l'action détectée : **arrivée** ou **départ**, avec le lieu de pointage et l'heure de Dakar. Le salarié confirme avec **Pointer mon arrivée** ou **Dépointer maintenant** (ou annule avec **Ce n'est pas moi**).
+2. Le kiosque reconnaît l'identité et affiche l'action détectée : **arrivée** ou **départ**, avec le site de rattachement et l'heure de Dakar. Le salarié confirme avec **Pointer mon arrivée** ou **Dépointer maintenant** (ou annule avec **Ce n'est pas moi**).
 3. Si la caméra est disponible, l'aperçu reste affiché et un compte à rebours de **10 secondes** déclenche la capture. Le salarié peut aussi prendre la photo immédiatement.
 4. La photo est ensuite figée : le kiosque **ne se ferme pas tout seul**. Le salarié vérifie le portrait et son identité, puis clique explicitement sur **Pointer mon arrivée** ou **Dépointer maintenant** (ou **Reprendre la photo**).
 5. Si la caméra est refusée, absente ou bloquée, un **portrait de secours** est généré et conservé à l'écran. Le salarié peut réessayer la caméra ou valider avec **Pointer mon arrivée / Dépointer maintenant**.
-6. La confirmation finale reste affichée 12 secondes, avec un bouton **Terminer**. Elle rappelle l'heure de Dakar, le lieu du kiosque et, pour un départ, les heures travaillées.
+6. La confirmation finale reste affichée 12 secondes, avec un bouton **Terminer**. Elle rappelle l'heure de Dakar, le site de rattachement et, pour un départ, les heures travaillées.
 
 La démo ne bloque donc jamais à cause de la caméra. Aucune image n'est envoyée : tout reste dans le navigateur.
 
@@ -151,7 +149,7 @@ Un seul site fonctionne exactement comme plusieurs : le sélecteur de site dispa
 - 18 présents (dont 4 retards), 3 absents, 1 congé → 86 % de présence.
 - 20,5 h sup / semaine → 82 h / mois → 125 264 FCFA / mois.
 - Masse salariale : 4 640 000 FCFA. Total pré-paie : 4 765 264 FCFA.
-- Formule : taux horaire = salaire / 173,33 ; +15 % jusqu'à 8 h sup/semaine, +40 % au-delà ; +60 % de nuit ; +100 % jour férié.
+- Formule : taux horaire = salaire / 173,33 ; +15 % au-delà de 40 h, +40 % au-delà de 48 h (CCNI 2019, calcul simplifié).
 
 ## Persistance
 

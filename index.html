@@ -270,7 +270,7 @@
         <article class="feature-card">
           <span class="feature-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
           <h3>Heures sup au franc près</h3>
-          <p>Majorations CCNI 2019 calculées automatiquement : +15 %, +40 %, +60 %, +100 %. Export Excel ou Sage prêt pour votre paie.</p>
+          <p>Majorations CCNI 2019 calculées automatiquement : +15 % au-delà de 40 h, +40 % au-delà de 48 h. Export Excel ou CSV prêt pour votre paie.</p>
           <span class="feature-meta">Conforme au Code du travail</span>
         </article>
 
@@ -446,7 +446,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg> Tout l'Essentiel, plus :</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Récap &amp; alertes WhatsApp</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Badge NFC &amp; photo anti-fraude</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Pré-paie &amp; export Sage</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Pré-paie &amp; export Excel / CSV</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Support prioritaire</li>
           </ul>
           <button class="btn btn-dark btn-block" data-open-app="dashboard">Lancer la démo <svg class="icon"><use href="#i-arrow-right"/></svg></button>
@@ -611,6 +611,7 @@
             <svg class="icon chevron"><use href="#i-chevron-down"/></svg>
           </label>
           <span class="topbar-date" id="topbar-date">Vendredi 4 déc. 2026</span>
+          <span class="scenario-pill" id="scenario-pill">Scénario · 08:32</span>
           <span class="demo-pill"><span class="pulse-dot"></span> Données de démo</span>
           <button class="icon-btn" id="btn-bell" aria-label="Notifications"><svg class="icon"><use href="#i-bell"/></svg><span class="notif-dot" id="notif-dot"></span></button>
           <span class="avatar avatar-sm" id="topbar-avatar">MN</span>
@@ -694,7 +695,7 @@
 
           <div class="dash-bottom">
             <article class="card donut-card">
-              <header class="card-head"><div><h3>Présents par site</h3><p>Aujourd'hui, à l'instant</p></div></header>
+              <header class="card-head"><div><h3>Présents par site</h3><p>Journée de démonstration</p></div></header>
               <div class="donut-wrap">
                 <div class="donut" id="site-donut" role="img" aria-label="Répartition des présents par site"></div>
                 <div class="donut-legend" id="site-legend"></div>
@@ -754,6 +755,7 @@
                       <span class="kiosk-date" id="kiosk-date">Chargement de la date…</span>
                       <span class="kiosk-tz"><svg class="icon"><use href="#i-clock"/></svg> Heure de Dakar · GMT</span>
                     </div>
+                    <p class="kiosk-scenario"><span class="scenario-dot"></span> Scénario de démonstration · horloge réelle <strong id="real-clock">--:--</strong> GMT</p>
                     <div class="kiosk-session">
                       <span class="kiosk-session-pill"><svg class="icon"><use href="#i-building"/></svg> Lieu <strong id="kiosk-context-site">Plateau</strong></span>
                       <span class="kiosk-session-pill"><svg class="icon"><use href="#i-clock"/></svg> Service <strong id="kiosk-shift">08:00 – 17:00</strong></span>
@@ -788,7 +790,7 @@
                     </div>
                   </div>
 
-                  <div class="kiosk-foot">Assistance responsable · <strong>77 000 00 00</strong></div>
+                  <div class="kiosk-foot">Assistance responsable · <strong>+221 77 456 78 90</strong></div>
 
                   <div class="kiosk-action" id="kiosk-action" aria-hidden="true"></div>
 
@@ -957,19 +959,19 @@
             <article class="pay-sum-card">
               <span class="pay-sum-icon amber"><svg class="icon"><use href="#i-clock"/></svg></span>
               <span class="pay-sum-label">Heures sup du mois</span>
-              <strong id="payroll-total-ot">82 h 00</strong>
+              <strong id="payroll-total-ot">82 h</strong>
               <span class="pay-sum-sub">estimées sur 4 semaines</span>
             </article>
             <article class="pay-sum-card">
               <span class="pay-sum-icon terra"><svg class="icon"><use href="#i-wallet"/></svg></span>
               <span class="pay-sum-label">Coût des heures sup</span>
-              <strong id="payroll-total-cost">114 800 FCFA</strong>
+              <strong id="payroll-total-cost">125 264 FCFA</strong>
               <span class="pay-sum-sub">majorations CCNI incluses</span>
             </article>
             <article class="pay-sum-card pay-sum-total">
               <span class="pay-sum-icon dark"><svg class="icon"><use href="#i-check-circle"/></svg></span>
               <span class="pay-sum-label">Total pré-paie</span>
-              <strong id="payroll-total-all">4 754 800 FCFA</strong>
+              <strong id="payroll-total-all">4 765 264 FCFA</strong>
               <span class="pay-sum-sub">prêt à être validé</span>
             </article>
           </div>
