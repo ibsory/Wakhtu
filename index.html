@@ -5,9 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wakhtu — Le pointage qui tient compte de votre réalité</title>
 <meta name="description" content="Wakhtu transforme n'importe quelle tablette en pointeuse pour les PME sénégalaises. Pointage photo en 2 secondes, hors-ligne, heures sup CCNI 2019 et pré-paie simplifiée du brut au net.">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/svg+xml" href="favicon.svg?v=1.1.0">
 <link rel="canonical" href="https://ibsory.github.io/Wakhtu/">
 <meta name="theme-color" content="#0F2E23">
+<meta name="wakhtu-version" content="1.1.0">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Wakhtu">
 <meta property="og:locale" content="fr_SN">
@@ -23,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=1.1.0">
 </head>
 <body>
 
@@ -89,6 +90,7 @@
     <nav class="nav-links" aria-label="Navigation principale">
       <a href="#probleme">Le problème</a>
       <a href="#fonctionnalites">Produit</a>
+      <a href="#nouveautes">Nouveautés</a>
       <a href="#comment">Comment ça marche</a>
       <a href="#tarifs">Tarifs</a>
       <button class="nav-pitch" data-open-pitch>Pitch 90 s</button>
@@ -169,7 +171,7 @@
             <div class="float-avatar terra">AD</div>
             <div class="float-person-text">
               <strong>Awa Diop</strong>
-              <span>a pointé · 08:02</span>
+              <span>a pointé · 07:58</span>
             </div>
             <span class="mini-tag ok">À l'heure</span>
           </div>
@@ -179,7 +181,7 @@
               <span class="wa-logo"><svg class="icon"><use href="#i-chat"/></svg></span>
               <span>Wakhtu · récap 20:00</span>
             </div>
-            <p><strong>18/22 présents</strong> · 4 retards · 3 absents.</p>
+            <p><strong>18/21 actifs</strong> · 4 retards · 3 absents.</p>
             <p class="wa-strong">20,5 h d'heures sup → 31 316 FCFA</p>
             <span class="wa-link">Valider la journée <svg class="icon"><use href="#i-arrow-right"/></svg></span>
           </div>
@@ -196,7 +198,15 @@
         <div class="trust-item"><strong>0 FCFA</strong><span>de matériel</span></div>
         <div class="trust-item"><strong>22</strong><span>employés dans la démo</span></div>
         <div class="trust-item"><strong>3</strong><span>sites connectés</span></div>
-        <div class="trust-item trust-note"><svg class="icon"><use href="#i-sparkles"/></svg> Pensé pour les réalités d'ici</div>
+        <div class="trust-item trust-note"><svg class="icon"><use href="#i-sparkles"/></svg> Données 100 % locales</div>
+      </div>
+      <div class="news-strip" aria-label="Nouveautés de la démo">
+        <span class="news-strip-label"><svg class="icon"><use href="#i-sparkles"/></svg> Nouveau dans la démo <em>v1.1</em></span>
+        <div class="news-strip-links">
+          <button type="button" class="news-link" data-demo-action="absence">Justifier une absence <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" class="news-link" data-demo-action="paie">Bulletin brut → net <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" class="news-link" data-demo-action="tour">Visite guidée 5 min <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+        </div>
       </div>
     </div>
   </section>
@@ -307,6 +317,32 @@
           <div class="compare-row" role="row"><span role="cell">Coupure réseau</span><span role="cell">Tout s'arrête</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> Le kiosque continue</span></div>
           <div class="compare-row" role="row"><span role="cell">Employé sans smartphone</span><span role="cell">Pas de preuve</span><span role="cell" class="win"><svg class="icon"><use href="#i-check"/></svg> PIN ou appel manqué</span></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section showcase" id="nouveautes">
+    <div class="container showcase-inner">
+      <div class="showcase-copy">
+        <span class="eyebrow dark">Nouveau · démo v1.1</span>
+        <h2>Du pointage au bulletin,<br>sans ressaisie.</h2>
+        <p class="section-sub">La démo va maintenant jusqu'au net à payer : dossier salarié complet, absences justifiables, CNSS/IPRES, impôt simplifié et coût employeur. Tout se recalcule en direct quand vous corrigez une situation.</p>
+        <ul class="showcase-list">
+          <li><svg class="icon"><use href="#i-users"/></svg><span><strong>Dossier salarié en 3 onglets</strong>Aperçu, absences et justificatifs, paie &amp; documents.</span></li>
+          <li><svg class="icon"><use href="#i-calendar"/></svg><span><strong>Absence justifiée = retenue annulée</strong>Motif, référence et pièce jointe simulée ; l'alerte et la pré-paie se recalculent.</span></li>
+          <li><svg class="icon"><use href="#i-wallet"/></svg><span><strong>Bulletin simplifié exportable</strong>Brut, CNSS/IPRES, IR, net et coût employeur — avec les hypothèses affichées.</span></li>
+        </ul>
+        <div class="showcase-actions">
+          <button type="button" class="btn btn-dark" data-demo-action="absence">Tester une justification <svg class="icon"><use href="#i-arrow-right"/></svg></button>
+          <button type="button" class="btn btn-outline" data-demo-action="paie">Voir un bulletin</button>
+        </div>
+        <p class="showcase-note"><svg class="icon"><use href="#i-shield"/></svg> Simulation pédagogique : taux et barème simplifiés, à valider avec un expert-comptable avant usage réel.</p>
+      </div>
+      <div class="showcase-visual">
+        <div class="showcase-frame">
+          <img src="assets/pre-paie.jpg" alt="Bulletin de paie simplifié de Wakhtu : brut, CNSS, IPRES, impôt sur le revenu, net à payer et coût employeur." loading="lazy" width="1200" height="791">
+        </div>
+        <span class="showcase-badge"><svg class="icon"><use href="#i-check-circle"/></svg> Bulletin de démonstration</span>
       </div>
     </div>
   </section>
@@ -430,7 +466,7 @@
             <li><svg class="icon"><use href="#i-check"/></svg> PIN, photo &amp; appel manqué</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Heures sup CCNI 2019</li>
             <li><svg class="icon"><use href="#i-check"/></svg> Export CSV</li>
-            <li><svg class="icon"><use href="#i-check"/></svg> Support WhatsApp</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Support par messagerie</li>
           </ul>
           <button class="btn btn-outline btn-block" data-open-app="dashboard">Tester la démo</button>
         </article>
@@ -506,7 +542,7 @@
           <span class="brand-name light">wakhtu<span class="brand-dot">.</span></span>
         </a>
         <p>Le pointage qui tient compte de votre réalité.<br>Conçu à Dakar, pour les PME d'ici.</p>
-        <span class="footer-demo">Démo concept · données fictives</span>
+        <span class="footer-demo">Démo concept · données fictives · v1.1</span>
       </div>
       <div class="footer-col">
         <strong>Produit</strong>
@@ -523,14 +559,14 @@
       </div>
       <div class="footer-col">
         <strong>Confiance</strong>
-        <span>Hébergement local</span>
+        <span>Stockage dans le navigateur</span>
         <span>Données exportables</span>
-        <span>Conforme CDP*</span>
-        <span class="footer-fine">* biométrie optionnelle, sur autorisation</span>
+        <span>Photo optionnelle</span>
+        <span class="footer-fine">* aucune donnée envoyée à un serveur</span>
       </div>
     </div>
     <div class="container footer-bottom">
-      <span>© 2026 Wakhtu. Démo conceptuelle.</span>
+      <span>© 2026 Wakhtu. Démo conceptuelle · v1.1 · mise à jour du 17 décembre 2026.</span>
       <span>Conçu au Sénégal, pour les réalités du terrain.</span>
     </div>
   </footer>
@@ -582,7 +618,7 @@
 
       <div class="side-help">
         <span class="side-help-icon"><svg class="icon"><use href="#i-chat"/></svg></span>
-        <div><strong>Besoin d'aide ?</strong><span>WhatsApp · réponse en 5 min</span></div>
+        <div><strong>Besoin d'aide ?</strong><span>Support · réponse en 5 min</span></div>
       </div>
 
       <div class="sidebar-user">
@@ -1559,6 +1595,11 @@
   </div>
 </div>
 
-<script src="app.js"></script>
+<noscript>
+  <div style="position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:12px 18px;background:#07251D;color:#F7F3EA;font:600 13px/1.4 system-ui,sans-serif;text-align:center">
+    La démo interactive de Wakhtu a besoin de JavaScript. Activez-le dans votre navigateur puis rechargez la page.
+  </div>
+</noscript>
+<script src="app.js?v=1.1.0"></script>
 </body>
 </html>

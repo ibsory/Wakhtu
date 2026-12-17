@@ -28,6 +28,8 @@ La démo fonctionne hors-ligne. Les données opérationnelles sont fictives et r
 
 GitHub Pages sert uniquement des fichiers statiques : la démo en ligne fonctionne exactement comme la version locale, sans serveur et sans transmission de données.
 
+**Version 1.1** : les liens `styles.css?v=1.1.0` et `app.js?v=1.1.0` forcent le rechargement des ressources après une mise à jour. GitHub Pages met la page HTML en cache 10 minutes (`Cache-Control: max-age=600`) : si une ancienne version s'affiche encore, faites un rechargement forcé (`Ctrl+F5`) ou attendez quelques minutes. Le pied de page indique la version et la date de mise à jour.
+
 ## Publier sur GitHub Pages
 
 Le projet est 100 % statique, sans build ni dépendance.
@@ -60,6 +62,8 @@ Dans l'espace direction, le tableau de bord propose trois façons de raconter la
 - **Mode 5 min** : lance un parcours chronométré de 7 étapes (5:00 au compteur) avec projecteur sur l'élément concerné, texte de présentation et navigation **Précédent / Suivant**. Les flèches du clavier et `Échap` fonctionnent.
 - **Visite guidée** : le même parcours, sans chronomètre, pour explorer à son rythme.
 - **Scénarios express** : trois boutons qui vous placent directement dans la bonne situation — *Un retard à gérer* (Khady, code `7913`), *Une absence à justifier* (dossier de Samba Gaye, onglet Absences) et *Un bulletin à vérifier* (bulletin simplifié d'Awa Diop).
+
+Depuis l'accueil, le bandeau **Nouveau dans la démo v1.1** (sous les chiffres clés) lance directement ces trois parcours : *Justifier une absence*, *Bulletin brut → net* et *Visite guidée 5 min*. Le code de démonstration est proposé dans la fenêtre d'accès (bouton **Découvrir avec la démo**). La section **Du pointage au bulletin, sans ressaisie** présente le bulletin simplifié et ses garde-fous.
 
 Le mode présentation se ferme automatiquement à la fin des 5 minutes ; la démo reste utilisable normalement.
 

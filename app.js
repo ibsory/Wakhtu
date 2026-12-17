@@ -534,6 +534,7 @@ const state = {
   role: 'guest',
   managerUnlocked: false,
   pendingPanel: 'dashboard',
+  pendingAction: null,
   reportPeriod: 'week',
   setupEditing: false,
   kioskLocation: loadKioskLocation(),
@@ -764,15 +765,28 @@ function updateAccessModal() {
   if (code) code.value = '';
 }
 
-function openManagerAccess(panel = 'dashboard') {
+function openManagerAccess(panel = 'dashboard', action = null) {
   state.pendingPanel = PANEL_TITLES[panel] ? panel : 'dashboard';
+  state.pendingAction = action;
   if (state.managerUnlocked) {
     openApp(state.pendingPanel);
+    runPendingDemoAction();
     return;
   }
   updateAccessModal();
   openModal('modal-access');
   setTimeout(() => $('#access-code')?.focus(), 120);
+}
+
+function runPendingDemoAction() {
+  const action = state.pendingAction;
+  state.pendingAction = null;
+  if (!action) return;
+  if (action === 'tour') {
+    startTour('presentation');
+    return;
+  }
+  runScenario(action);
 }
 
 function unlockManager(panel = state.pendingPanel, viaDemo = false) {
@@ -781,6 +795,7 @@ function unlockManager(panel = state.pendingPanel, viaDemo = false) {
   closeModals();
   openApp(panel || 'dashboard');
   if (viaDemo) toast(`Démo ${company.name} ouverte. Les données sont fictives.`, 'info');
+  runPendingDemoAction();
 }
 
 function openEmployeeSpace() {
@@ -3395,6 +3410,15 @@ function bindEvents() {
     if (demoDoc) {
       e.preventDefault();
       downloadDemoDoc(demoDoc.dataset.demoDoc);
+      return;
+    }
+    const demoAction = e.target.closest('[data-demo-action]');
+    if (demoAction) {
+      e.preventDefault();
+      const action = demoAction.dataset.demoAction;
+      const panel = action === 'absence' ? 'team' : action === 'paie' ? 'payroll' : action === 'retard' ? 'kiosk' : 'dashboard';
+      closeModals();
+      openManagerAccess(panel, action);
       return;
     }
     const open = e.target.closest('[data-open-app]');
