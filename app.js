@@ -51,10 +51,23 @@ const DEMO_PHONES = [
   '+221 76 516 09 54', '+221 78 347 62 90'
 ];
 
+const DEPENDENT_COUNTS = [2, 3, 1, 4, 1, 0, 2, 0, 3, 1, 2, 0, 2, 3, 1, 2, 0, 1, 2, 3, 1, 2];
+const LEAVE_TAKEN = [6, 4, 2, 8, 5, 3, 7, 0, 4, 6, 2, 5, 3, 8, 4, 1, 6, 3, 5, 2, 4, 6];
+const PAY_METHODS = ['Wave', 'Orange Money', 'Virement bancaire', 'Espèces'];
+
 EMPLOYEES.forEach((emp, i) => {
   emp.avatarClass = AVATAR_COLORS[i % AVATAR_COLORS.length];
   emp.initials = emp.name.split(' ').map((p) => p[0]).join('').slice(0, 2).toUpperCase();
   emp.phone = DEMO_PHONES[i % DEMO_PHONES.length];
+  emp.emergencyPhone = DEMO_PHONES[(i + 7) % DEMO_PHONES.length];
+  emp.dependents = DEPENDENT_COUNTS[i] ?? 0;
+  emp.leaveAcquired = 24;
+  emp.leaveTaken = LEAVE_TAKEN[i] ?? 0;
+  emp.leaveBalance = Math.max(0, emp.leaveAcquired - emp.leaveTaken);
+  emp.cnssNumber = `SN-${2018 + (i % 7)}-${String(10450 + i * 137).padStart(6, '0')}`;
+  emp.ipresNumber = `IP-${2017 + (i % 8)}-${String(20810 + i * 193).padStart(6, '0')}`;
+  emp.paymentMethod = PAY_METHODS[i % PAY_METHODS.length];
+  emp.absences = [];
 });
 
 function contractLine(emp) {
@@ -285,6 +298,66 @@ function demoNow() { return new Date(SCENARIO_BASE.getTime() + (Date.now() - SCE
 /* Horloge réelle de Dakar, affichée en complément sur le kiosque. */
 function realNow() { return new Date(); }
 
+/* Clés de date du scénario, pour les absences et les justificatifs. */
+function dayKey(offset = 0) {
+  const d = new Date(SCENARIO_BASE.getTime() + offset * 86400000);
+  const p = dakarParts(d);
+  return `${p.year}-${pad(p.month)}-${pad(p.day)}`;
+}
+
+const ABSENCE_DATE_FMT = new Intl.DateTimeFormat('fr-FR', {
+  timeZone: KIOSK_TZ, day: 'numeric', month: 'short'
+});
+
+function dayLabel(iso) {
+  if (!iso) return '—';
+  if (iso === dayKey(0)) return "Aujourd'hui";
+  if (iso === dayKey(-1)) return 'Hier';
+  const [y, m, d] = iso.split('-').map(Number);
+  return ABSENCE_DATE_FMT.format(new Date(Date.UTC(y, m - 1, d, 12)));
+}
+
+function initDemoAbsences() {
+  const today = dayKey(0);
+  const add = (id, absence) => {
+    const emp = employeeById(id);
+    if (emp) emp.absences = [absence, ...(emp.absences || [])];
+  };
+
+  add('khady-faye', {
+    id: 'abs-khady-1', date: today, type: 'Retard exceptionnel', status: 'unjustified',
+    reason: 'Transport perturbé ce matin. Aucun justificatif transmis pour le moment.',
+    document: null, submittedAt: null, reviewedBy: null
+  });
+  add('lamine-kone', {
+    id: 'abs-lamine-1', date: today, type: 'Maladie', status: 'justified',
+    reason: 'Certificat médical transmis par la famille.', document: 'certificat-medical-lamine.pdf',
+    submittedAt: '08:05', reviewedBy: 'Moussa Ndiaye'
+  });
+  add('samba-gaye', {
+    id: 'abs-samba-1', date: today, type: 'Urgence familiale', status: 'unjustified',
+    reason: 'Aucune nouvelle depuis l’appel du matin. Le responsable attend un justificatif.',
+    document: null, submittedAt: null, reviewedBy: null
+  });
+  add('awa-diop', {
+    id: 'abs-awa-1', date: dayKey(-18), type: 'Maladie', status: 'justified',
+    reason: 'Grippe, deux jours d’arrêt.', document: 'arret-maladie-awa.pdf',
+    submittedAt: '07:45', reviewedBy: 'Moussa Ndiaye'
+  });
+  add('fatou-sow', {
+    id: 'abs-fatou-1', date: dayKey(-9), type: 'Urgence familiale', status: 'justified',
+    reason: 'Décès dans la famille.', document: 'justificatif-fatou.pdf',
+    submittedAt: '09:10', reviewedBy: 'Moussa Ndiaye'
+  });
+  add('modou-thiam', {
+    id: 'abs-modou-1', date: dayKey(-26), type: 'Retard exceptionnel', status: 'justified',
+    reason: 'Panne de moto, arrivée à 10 h.', document: 'constat-panne.pdf',
+    submittedAt: '10:20', reviewedBy: 'Abdoulaye Sarr'
+  });
+}
+
+initDemoAbsences();
+
 function pad(n) { return String(n).padStart(2, '0'); }
 
 function formatTime(date, seconds = false) {
@@ -356,6 +429,83 @@ function monthlyOtCost(emp) {
   return weeklyOtCost(emp.otWeek, hourlyRate(emp)) * 4;
 }
 
+/* --------------------------------------------------------------------------
+   Paie sénégalaise — simulation simplifiée CNSS / IPRES / IR
+   Les taux et plafonds sont ceux d'une démonstration pédagogique.
+   -------------------------------------------------------------------------- */
+
+const PAYROLL_RULES = {
+  ceiling: 432000,
+  cnssEmployee: 0.056,
+  ipresEmployee: 0.056,
+  cnssEmployerFamily: 0.07,
+  cnssEmployerWork: 0.01,
+  cnssEmployerOldAge: 0.028,
+  ipresEmployer: 0.028,
+  professionalAllowance: 0.30,
+  familyReductionPerDependent: 0.10,
+  familyReductionMax: 0.30
+};
+
+function progressiveIncomeTax(base) {
+  const brackets = [
+    { width: 50000, rate: 0 },
+    { width: 100000, rate: 0.20 },
+    { width: 100000, rate: 0.30 },
+    { width: 250000, rate: 0.35 },
+    { width: Infinity, rate: 0.40 }
+  ];
+  let remaining = Math.max(0, base);
+  let tax = 0;
+  for (const bracket of brackets) {
+    const chunk = Math.min(remaining, bracket.width);
+    tax += chunk * bracket.rate;
+    remaining -= chunk;
+    if (remaining <= 0) break;
+  }
+  return tax;
+}
+
+function todayAbsence(emp) {
+  return (emp.absences || []).find((a) => a.date === dayKey(0) && a.status !== 'resolved') || null;
+}
+
+function isAbsenceJustified(emp) {
+  const absence = todayAbsence(emp);
+  return !!absence && absence.status === 'justified';
+}
+
+function absenceDeduction(emp) {
+  if (emp.status !== 'absent') return 0;
+  if (isAbsenceJustified(emp)) return 0;
+  return emp.salary / 30;
+}
+
+function payrollParts(emp) {
+  const absence = absenceDeduction(emp);
+  const basePay = Math.max(0, emp.salary - absence);
+  const ot = monthlyOtCost(emp);
+  const gross = basePay + ot;
+  const exempt = emp.contract === 'Stage' || emp.contract === 'Prestataire';
+  const capped = Math.min(gross, PAYROLL_RULES.ceiling);
+  const cnssEmployee = exempt ? 0 : capped * PAYROLL_RULES.cnssEmployee;
+  const ipresEmployee = exempt ? 0 : capped * PAYROLL_RULES.ipresEmployee;
+  const socialEmployee = cnssEmployee + ipresEmployee;
+  const taxable = exempt ? 0 : Math.max(0, (gross - socialEmployee) * (1 - PAYROLL_RULES.professionalAllowance));
+  const irBefore = progressiveIncomeTax(taxable);
+  const familyRate = Math.min(PAYROLL_RULES.familyReductionMax, (emp.dependents || 0) * PAYROLL_RULES.familyReductionPerDependent);
+  const ir = Math.max(0, irBefore * (1 - familyRate));
+  const net = Math.max(0, gross - socialEmployee - ir);
+  const cnssEmployer = exempt ? 0 : capped * (PAYROLL_RULES.cnssEmployerFamily + PAYROLL_RULES.cnssEmployerWork + PAYROLL_RULES.cnssEmployerOldAge);
+  const ipresEmployer = exempt ? 0 : capped * PAYROLL_RULES.ipresEmployer;
+  const employer = cnssEmployer + ipresEmployer;
+  return {
+    base: emp.salary, absence, basePay, ot, gross, capped, exempt,
+    cnssEmployee, ipresEmployee, socialEmployee, taxable, irBefore, familyRate, ir, net,
+    cnssEmployer, ipresEmployer, employer, cost: gross + employer
+  };
+}
+
 function statusLabel(status) {
   return { present: "À l'heure", late: 'Retard', absent: 'Absent', leave: 'Congé' }[status] || status;
 }
@@ -389,6 +539,11 @@ const state = {
   kioskLocation: loadKioskLocation(),
   actionEmp: null,
   actionKind: 'in',
+  employeeCurrent: null,
+  employeeTab: 'overview',
+  absenceEmp: null,
+  tour: { active: false, index: 0, mode: 'tour', remaining: 300 },
+  tourTimer: null,
   photo: { emp: null, action: 'in', mode: 'auto', stream: null, timer: null, autoTimer: null, startTimer: null, busy: false, failed: false, preview: null, captured: false },
   audit: INITIAL_EVENTS.map((ev, i) => ({
     id: `audit-${i}`,
@@ -440,13 +595,16 @@ function metrics(list) {
   const total = rows.length;
   const leave = rows.filter((e) => e.status === 'leave').length;
   const late = rows.filter((e) => e.status === 'late').length;
-  const absent = rows.filter((e) => e.status === 'absent').length;
+  const absentRows = rows.filter((e) => e.status === 'absent');
+  const absent = absentRows.length;
+  const justifiedAbsences = absentRows.filter(isAbsenceJustified).length;
+  const unjustifiedAbsences = absent - justifiedAbsences;
   const present = rows.filter((e) => isPointed(e)).length;
   const active = total - leave;
   const rate = active ? Math.round((present / active) * 100) : 0;
   const ot = rows.reduce((sum, e) => sum + e.otWeek, 0);
   const otCost = rows.reduce((sum, e) => sum + weeklyOtCost(e.otWeek, hourlyRate(e)), 0);
-  return { rows, total, leave, late, absent, present, active, rate, ot, otCost };
+  return { rows, total, leave, late, absent, justifiedAbsences, unjustifiedAbsences, present, active, rate, ot, otCost };
 }
 
 function eventMeta(kind) {
@@ -887,13 +1045,13 @@ function renderReports() {
   const otCost = monthly ? m.otCost * 4 : m.otCost;
   const onTime = m.rows.filter((e) => e.status === 'present').length;
   const punctuality = m.present ? Math.round((onTime / m.present) * 100) : 0;
-  const payroll = m.rows.reduce((sum, e) => sum + e.salary + monthlyOtCost(e), 0);
+  const payroll = m.rows.reduce((sum, e) => sum + payrollParts(e).gross, 0);
 
   kpis.innerHTML = [
     { icon: 'i-users', tone: 'green', label: 'Taux de présence', value: `${m.rate}%`, sub: `${m.present}/${m.active} actifs`, trend: `${m.leave} en congé` },
     { icon: 'i-check-circle', tone: 'blue', label: 'Ponctualité', value: `${punctuality}%`, sub: `${onTime} à l'heure`, trend: `${m.late} retard${m.late > 1 ? 's' : ''}` },
     { icon: 'i-clock', tone: 'amber', label: monthly ? 'Heures sup / mois' : 'Heures sup / sem.', value: fmtHours(ot), sub: `${fmt(otCost)} FCFA`, trend: 'CCNI 2019' },
-    { icon: 'i-wallet', tone: 'terra', label: 'Pré-paie projetée', value: `${fmt(payroll)} FCFA`, sub: 'base + HS du mois', trend: 'exportable' }
+    { icon: 'i-wallet', tone: 'terra', label: 'Masse brute projetée', value: `${fmt(payroll)} FCFA`, sub: 'base + HS − absences', trend: 'avant cotisations' }
   ].map((k) => `<article class="report-kpi">
     <span class="report-kpi-icon ${k.tone}"><svg class="icon"><use href="#${k.icon}"/></svg></span>
     <div><span class="report-kpi-label">${k.label}</span><strong>${k.value}</strong><span class="report-kpi-sub">${k.sub}</span></div>
@@ -1271,9 +1429,14 @@ function renderDashboard() {
   const kpiAbsent = $('#kpi-absent');
   if (kpiAbsent) kpiAbsent.textContent = m.absent;
   const kpiAbsentSub = $('#kpi-absent-sub');
-  if (kpiAbsentSub) kpiAbsentSub.textContent = m.absent ? `${m.absent} non justifiée${m.absent > 1 ? 's' : ''}` : 'Tout est justifié';
+  if (kpiAbsentSub) {
+    const bits = [];
+    if (m.unjustifiedAbsences) bits.push(`${m.unjustifiedAbsences} à justifier`);
+    if (m.justifiedAbsences) bits.push(`${m.justifiedAbsences} justifiée${m.justifiedAbsences > 1 ? 's' : ''}`);
+    kpiAbsentSub.textContent = bits.length ? bits.join(' · ') : 'Tout est justifié';
+  }
   const kpiAbsentTrend = $('#kpi-absent-trend');
-  if (kpiAbsentTrend) kpiAbsentTrend.textContent = m.absent ? 'À traiter' : 'OK';
+  if (kpiAbsentTrend) kpiAbsentTrend.textContent = m.unjustifiedAbsences ? 'À traiter' : 'OK';
 
   const kpiOt = $('#kpi-ot');
   if (kpiOt) kpiOt.textContent = fmtHours(m.ot);
@@ -1413,7 +1576,8 @@ function renderAlerts(m) {
   const list = $('#alerts-list');
   if (!list) return;
   const severe = m.rows.filter((e) => e.status === 'late' && lateMinutes(e) > 15);
-  const absent = m.rows.filter((e) => e.status === 'absent');
+  const absent = m.rows.filter((e) => e.status === 'absent' && !isAbsenceJustified(e));
+  const justified = m.rows.filter((e) => e.status === 'absent' && isAbsenceJustified(e));
   const items = [];
 
   if (severe.length) {
@@ -1422,7 +1586,9 @@ function renderAlerts(m) {
     items.push({ dot: 'amber', title: `${m.late} retard${m.late > 1 ? 's' : ''} dans la tolérance`, sub: 'Aucune action urgente', action: 'team-late' });
   }
   if (absent.length) {
-    items.push({ dot: 'red', title: `${absent.length} absence${absent.length > 1 ? 's' : ''} non justifiée${absent.length > 1 ? 's' : ''}`, sub: absent.map((e) => e.name.split(' ')[0]).join(', '), action: 'team-absent' });
+    items.push({ dot: 'red', title: `${absent.length} absence${absent.length > 1 ? 's' : ''} à justifier`, sub: absent.map((e) => e.name.split(' ')[0]).join(', '), action: 'team-unjustified' });
+  } else if (justified.length) {
+    items.push({ dot: 'green', title: `${justified.length} absence${justified.length > 1 ? 's' : ''} justifiée${justified.length > 1 ? 's' : ''}`, sub: 'Dossiers complets · aucune retenue', action: 'team-absent' });
   }
   if (m.otCost > 0) {
     items.push({ dot: 'amber', title: `${fmt(m.otCost)} FCFA d'heures sup`, sub: 'À valider avant la paie', action: 'payroll' });
@@ -1479,9 +1645,17 @@ function renderTeam() {
     present: base.filter((e) => e.status === 'present' || e.status === 'late').length,
     late: base.filter((e) => e.status === 'late').length,
     absent: base.filter((e) => e.status === 'absent').length,
+    unjustified: base.filter((e) => e.status === 'absent' && !isAbsenceJustified(e)).length,
     leave: base.filter((e) => e.status === 'leave').length
   };
-  const map = { 'filter-all-count': counts.all, 'filter-present-count': counts.present, 'filter-late-count': counts.late, 'filter-absent-count': counts.absent, 'filter-leave-count': counts.leave };
+  const map = {
+    'filter-all-count': counts.all,
+    'filter-present-count': counts.present,
+    'filter-late-count': counts.late,
+    'filter-absent-count': counts.absent,
+    'filter-unjustified-count': counts.unjustified,
+    'filter-leave-count': counts.leave
+  };
   Object.entries(map).forEach(([id, n]) => { const el = document.getElementById(id); if (el) el.textContent = n; });
 
   const teamCount = $('#team-count');
@@ -1499,6 +1673,7 @@ function renderTeam() {
   if (state.teamFilter === 'present') rows = rows.filter((e) => e.status === 'present' || e.status === 'late');
   if (state.teamFilter === 'late') rows = rows.filter((e) => e.status === 'late');
   if (state.teamFilter === 'absent') rows = rows.filter((e) => e.status === 'absent');
+  if (state.teamFilter === 'unjustified') rows = rows.filter((e) => e.status === 'absent' && !isAbsenceJustified(e));
   if (state.teamFilter === 'leave') rows = rows.filter((e) => e.status === 'leave');
   if (state.teamSearch) {
     const q = state.teamSearch.toLowerCase();
@@ -1516,7 +1691,7 @@ function renderTeam() {
       <td class="time-cell ${e.checkIn ? '' : 'empty'}">${e.checkIn || '—'}${late ? ` <small style="color:var(--amber)">+${late}'</small>` : ''}</td>
       <td class="time-cell ${e.checkOut ? '' : 'empty'}">${e.checkOut || '—'}</td>
       <td class="num">${e.otWeek ? `<span class="hs-chip">${fmtHours(e.otWeek)}</span>` : '<span class="hs-chip zero">—</span>'}</td>
-      <td><span class="status ${e.status}"><i></i>${statusLabel(e.status)}</span></td>
+      <td><span class="status ${e.status}"><i></i>${statusLabel(e.status)}</span>${e.status === 'absent' ? `<span class="absence-tag ${isAbsenceJustified(e) ? 'ok' : 'warn'}">${isAbsenceJustified(e) ? 'Justifié' : 'À justifier'}</span>` : ''}</td>
       <td class="col-action"><span class="row-action"><svg class="icon"><use href="#i-chevron-right"/></svg></span></td>
     </tr>`;
   }).join('');
@@ -1533,19 +1708,25 @@ function renderPayroll() {
   const tbody = $('#payroll-tbody');
   if (!tbody) return;
 
-  let totalBase = 0, totalOtW = 0, totalOtM = 0, totalCost = 0, totalAll = 0;
+  let totalBase = 0, totalOtW = 0, totalOtM = 0, totalCost = 0, totalGross = 0;
+  let totalAbsence = 0, totalSocial = 0, totalIr = 0, totalNet = 0, totalEmployer = 0;
   const people = siteFiltered();
 
   tbody.innerHTML = people.map((e) => {
     const rate = hourlyRate(e);
     const otMonth = e.otWeek * 4;
     const cost = monthlyOtCost(e);
-    const total = e.salary + cost;
+    const pay = payrollParts(e);
     totalBase += e.salary;
     totalOtW += e.otWeek;
     totalOtM += otMonth;
     totalCost += cost;
-    totalAll += total;
+    totalAbsence += pay.absence;
+    totalGross += pay.gross;
+    totalSocial += pay.socialEmployee;
+    totalIr += pay.ir;
+    totalNet += pay.net;
+    totalEmployer += pay.employer;
     return `<tr data-employee="${e.id}">
       <td><div class="emp-cell">
         ${avatarMarkup(e, 'emp-avatar')}
@@ -1557,7 +1738,9 @@ function renderPayroll() {
       <td class="num">${e.otWeek ? fmtHours(e.otWeek) : '—'}</td>
       <td class="num">${otMonth ? fmtHours(otMonth) : '—'}</td>
       <td class="num">${cost ? fmt(cost) : '—'}</td>
-      <td class="num"><strong>${fmt(total)}</strong></td>
+      <td class="num">${fmt(pay.gross)}</td>
+      <td class="num"><strong>${fmt(pay.net)}</strong></td>
+      <td class="col-action"><button class="linklike payslip-link" type="button" data-payslip="${e.id}">Bulletin <svg class="icon"><use href="#i-arrow-right"/></svg></button></td>
     </tr>`;
   }).join('');
 
@@ -1566,13 +1749,26 @@ function renderPayroll() {
   set('payroll-mass-sub', `${people.length} employé${people.length > 1 ? 's' : ''} · base mensuelle`);
   set('payroll-total-ot', `${fmtHours(totalOtM)}`);
   set('payroll-total-cost', `${fmt(totalCost)} FCFA`);
-  set('payroll-total-all', `${fmt(totalAll)} FCFA`);
+  set('payroll-total-all', `${fmt(totalGross)} FCFA`);
 
   set('pay-foot-base', `<strong>${fmt(totalBase)}</strong>`);
   set('pay-foot-otw', `<strong>${fmtHours(totalOtW)}</strong>`);
   set('pay-foot-otm', `<strong>${fmtHours(totalOtM)}</strong>`);
   set('pay-foot-cost', `<strong>${fmt(totalCost)}</strong>`);
-  set('pay-foot-total', `<strong>${fmt(totalAll)}</strong>`);
+  set('pay-foot-gross', `<strong>${fmt(totalGross)}</strong>`);
+  set('pay-foot-net', `<strong>${fmt(totalNet)}</strong>`);
+
+  set('pay-total-gross', `${fmt(totalGross)} FCFA`);
+  set('pay-total-social', `${fmt(totalSocial)} FCFA`);
+  set('pay-total-ir', `${fmt(totalIr)} FCFA`);
+  set('pay-total-net', `${fmt(totalNet)} FCFA`);
+  set('pay-total-employer', `${fmt(totalEmployer)} FCFA`);
+  set('pay-total-cost', `${fmt(totalGross + totalEmployer)} FCFA`);
+  set('pay-social-sub', `CNSS + IPRES salarié · ${people.length} bulletin${people.length > 1 ? 's' : ''}`);
+  set('pay-ir-sub', 'Barème simplifié · après abattement');
+  set('pay-net-sub', `${fmt(totalSocial + totalIr)} FCFA de retenues`);
+  set('pay-employer-sub', `CNSS + IPRES patronal · coût total ${fmt(totalGross + totalEmployer)} FCFA`);
+  set('pay-absence-sub', totalAbsence ? `${fmt(totalAbsence)} FCFA retenus sur absences non justifiées` : 'Aucune absence non justifiée');
 
   const period = $('#payroll-period');
   if (period) period.textContent = `Décembre 2026 · clôture le 31/12 · ${people.length} employé${people.length > 1 ? 's' : ''}${state.site === 'all' ? '' : ` · ${state.site}`}`;
@@ -1878,6 +2074,13 @@ function checkInEmployee(emp, mode = 'auto', now = demoNow()) {
   const time = formatTime(now);
   const minutesLate = timeToMin(time) - SHIFT_START_MIN;
   const isLate = minutesLate > LATE_TOLERANCE;
+
+  const absence = todayAbsence(emp);
+  if (absence) {
+    absence.status = 'resolved';
+    absence.resolvedAt = time;
+    absence.resolvedNote = `Arrivée enregistrée à ${time}`;
+  }
 
   emp.checkIn = time;
   emp.checkOut = null;
@@ -2376,24 +2579,47 @@ function weekData(emp) {
   });
 }
 
-function openEmployee(id) {
-  const emp = employeeById(id);
-  if (!emp) return;
+function absenceMeta(status) {
+  if (status === 'justified') return { label: 'Justifiée', tone: 'ok' };
+  if (status === 'resolved') return { label: 'Levée', tone: 'neutral' };
+  return { label: 'À justifier', tone: 'warn' };
+}
+
+function employeeDocuments(emp) {
+  return [
+    { type: 'Contrat de travail', name: `contrat-${emp.id}.pdf`, date: emp.since, status: 'Signé' },
+    { type: 'Attestation CNSS', name: `attestation-cnss-${emp.id}.pdf`, date: 'janvier 2026', status: 'À jour' },
+    { type: 'Dernier bulletin', name: `bulletin-novembre-2026-${emp.id}.pdf`, date: '30 novembre 2026', status: 'Disponible' },
+    { type: "Pièce d'identité", name: `cni-${emp.id}.pdf`, date: 'vérifiée', status: 'Vérifiée' }
+  ];
+}
+
+function employeeHeader(emp) {
+  return `<div class="emp-modal-head">
+    ${avatarMarkup(emp, 'emp-modal-avatar')}
+    <div>
+      <span class="emp-modal-kicker">Dossier salarié</span>
+      <h2 id="emp-modal-title">${escapeHtml(emp.name)}</h2>
+      <p>${escapeHtml(emp.role)} · ${escapeHtml(emp.site)}${emp.noSmartphone ? ' · sans smartphone' : ''}</p>
+    </div>
+    <span class="emp-modal-status"><span class="status ${emp.status}"><i></i>${statusLabel(emp.status)}</span></span>
+  </div>`;
+}
+
+function employeeTabs(emp) {
+  const current = todayAbsence(emp);
+  const pending = current && current.status !== 'justified' ? 1 : 0;
+  return `<div class="emp-tabs" role="tablist" aria-label="Sections du dossier salarié">
+    <button class="emp-tab ${state.employeeTab === 'overview' ? 'active' : ''}" type="button" data-emp-tab="overview">Aperçu</button>
+    <button class="emp-tab ${state.employeeTab === 'absences' ? 'active' : ''}" type="button" data-emp-tab="absences">Absences ${pending ? '<span class="tab-count warn">1</span>' : ''}</button>
+    <button class="emp-tab ${state.employeeTab === 'pay' ? 'active' : ''}" type="button" data-emp-tab="pay">Paie &amp; documents</button>
+  </div>`;
+}
+
+function employeeOverview(emp) {
   const days = weekData(emp);
   const late = lateMinutes(emp);
-  const body = $('#employee-modal-body');
-  if (!body) return;
-
-  body.innerHTML = `
-    <div class="emp-modal-head">
-      ${avatarMarkup(emp, 'emp-modal-avatar')}
-      <div>
-        <h2 id="emp-modal-title">${escapeHtml(emp.name)}</h2>
-        <p>${escapeHtml(emp.role)} · ${escapeHtml(emp.site)}${emp.noSmartphone ? ' · sans smartphone' : ''}</p>
-      </div>
-      <span class="emp-modal-status"><span class="status ${emp.status}"><i></i>${statusLabel(emp.status)}</span></span>
-    </div>
-
+  return `
     ${emp.photo ? `<div class="emp-photo-proof">
       <img src="${emp.photo}" alt="Photo de pointage de ${escapeHtml(emp.name)}">
       <div><strong>Preuve de pointage</strong><span>Dernière photo liée à ${emp.checkOut ? 'un départ' : 'une arrivée'} · ${escapeHtml(emp.checkOut || emp.checkIn || '—')}</span></div>
@@ -2402,11 +2628,16 @@ function openEmployee(id) {
     <div class="emp-facts">
       <div class="emp-fact"><span>Téléphone</span><strong>${emp.phone}</strong></div>
       <div class="emp-fact"><span>Contrat</span><strong>${emp.contract}</strong></div>
+      <div class="emp-fact"><span>Site</span><strong>${escapeHtml(emp.site)}</strong></div>
+      <div class="emp-fact"><span>Responsable</span><strong>${escapeHtml(siteManager(emp.site))}</strong></div>
       <div class="emp-fact"><span>Ancienneté</span><strong>Depuis ${emp.since}</strong></div>
       ${emp.until ? `<div class="emp-fact"><span>Fin de contrat</span><strong>${emp.until}</strong></div>` : ''}
       <div class="emp-fact"><span>Taux horaire</span><strong>${fmt(hourlyRate(emp))} FCFA</strong></div>
       <div class="emp-fact"><span>Heures sup / sem.</span><strong>${emp.otWeek ? fmtHours(emp.otWeek) : '—'}</strong></div>
       <div class="emp-fact"><span>Arrivée du jour</span><strong>${emp.checkIn || '—'}${late ? ` (+${late} min)` : ''}</strong></div>
+      <div class="emp-fact"><span>Congés restants</span><strong>${emp.leaveBalance} j</strong></div>
+      <div class="emp-fact"><span>À prévenir</span><strong>${emp.emergencyPhone}</strong></div>
+      <div class="emp-fact"><span>Paiement</span><strong>${emp.paymentMethod}</strong></div>
     </div>
 
     <div class="emp-week">
@@ -2427,27 +2658,545 @@ function openEmployee(id) {
         <input type="time" id="correction-time" value="${emp.checkIn || '08:00'}">
         <button class="btn btn-dark btn-sm" data-save-correction="${emp.id}"><svg class="icon"><use href="#i-check"/></svg> Enregistrer</button>
       </div>
+    </div>`;
+}
+
+function employeeAbsences(emp) {
+  const current = todayAbsence(emp);
+  const history = (emp.absences || []).slice().sort((a, b) => b.date.localeCompare(a.date));
+  const leavePct = emp.leaveAcquired ? Math.min(100, Math.round((emp.leaveTaken / emp.leaveAcquired) * 100)) : 0;
+  const currentMeta = current ? absenceMeta(current.status) : null;
+
+  return `
+    ${current ? `<article class="absence-card ${currentMeta.tone}">
+      <div class="absence-card-head">
+        <span class="absence-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+        <div><strong>${escapeHtml(current.type)}</strong><span>${dayLabel(current.date)} · ${current.status === 'justified' ? 'justificatif reçu' : 'en attente de justificatif'}</span></div>
+        <span class="absence-tag ${currentMeta.tone}">${currentMeta.label}</span>
+      </div>
+      <p>${escapeHtml(current.reason)}</p>
+      ${current.document ? `<div class="absence-doc"><svg class="icon"><use href="#i-shield"/></svg><span>${escapeHtml(current.document)}</span><em>Reçu à ${escapeHtml(current.submittedAt || '—')}</em></div>` : ''}
+      <div class="absence-actions">
+        ${current.status === 'justified'
+          ? `<span class="absence-ok"><svg class="icon"><use href="#i-check-circle"/></svg> Dossier complet${current.reviewedBy ? ` · validé par ${escapeHtml(current.reviewedBy)}` : ''}</span>`
+          : `<button class="btn btn-dark btn-sm" type="button" data-justify-absence="${emp.id}"><svg class="icon"><use href="#i-check"/></svg> Justifier l'absence</button>`}
+      </div>
+    </article>` : `<div class="absence-empty">
+      <span class="absence-empty-icon"><svg class="icon"><use href="#i-check-circle"/></svg></span>
+      <div><strong>Aucune absence aujourd'hui</strong><p>Le salarié est présent ou en congé. Vous pouvez tout de même enregistrer un justificatif.</p></div>
+      <button class="btn btn-light btn-sm" type="button" data-justify-absence="${emp.id}">Déclarer</button>
+    </div>`}
+
+    <div class="leave-card">
+      <div class="leave-head"><span>Congés payés 2026</span><strong>${emp.leaveBalance} jours restants</strong></div>
+      <div class="leave-meter"><span style="width:${leavePct}%"></span></div>
+      <div class="leave-legend"><span>${emp.leaveTaken} jours pris</span><span>${emp.leaveAcquired} jours acquis</span></div>
     </div>
 
+    <div class="absence-history">
+      <h4>Historique des absences</h4>
+      ${history.length ? history.map((a) => {
+        const meta = absenceMeta(a.status);
+        return `<div class="absence-history-item">
+          <span class="absence-history-date">${dayLabel(a.date)}</span>
+          <div><strong>${escapeHtml(a.type)}</strong><span>${escapeHtml(a.reason)}</span></div>
+          <span class="absence-tag ${meta.tone}">${meta.label}</span>
+          ${a.document ? `<button class="icon-btn" type="button" data-demo-doc="${escapeHtml(a.document)}" title="Voir ${escapeHtml(a.document)}" aria-label="Voir ${escapeHtml(a.document)}"><svg class="icon"><use href="#i-download"/></svg></button>` : ''}
+        </div>`;
+      }).join('') : '<p class="absence-history-empty">Aucun antécédent enregistré.</p>'}
+    </div>`;
+}
+
+function employeePay(emp) {
+  const pay = payrollParts(emp);
+  const docs = employeeDocuments(emp);
+  const line = (label, value, cls = '') => `<div class="pay-breakdown-row ${cls}"><span>${label}</span><strong>${value}</strong></div>`;
+  return `
+    <div class="pay-breakdown">
+      ${line('Salaire de base', `${fmt(pay.base)} FCFA`)}
+      ${pay.absence ? line('Retenue absence non justifiée', `− ${fmt(pay.absence)} FCFA`, 'deduction') : ''}
+      ${line(`Heures sup (${fmtHours(emp.otWeek * 4)})`, `${fmt(pay.ot)} FCFA`)}
+      ${line('Brut mensuel', `${fmt(pay.gross)} FCFA`, 'total')}
+      ${line('CNSS salarié · 5,6 %', `− ${fmt(pay.cnssEmployee)} FCFA`)}
+      ${line('IPRES salarié · 5,6 %', `− ${fmt(pay.ipresEmployee)} FCFA`)}
+      ${line(`Impôt sur le revenu${pay.familyRate ? ` · ${Math.round(pay.familyRate * 100)} % de réduction` : ''}`, `− ${fmt(pay.ir)} FCFA`)}
+      ${line('Net à payer', `${fmt(pay.net)} FCFA`, 'net')}
+    </div>
+
+    ${pay.exempt ? '<p class="pay-exempt-note"><svg class="icon"><use href="#i-alert"/></svg> Stage ou prestation : pas de cotisations sociales dans cette simulation.</p>' : ''}
+
+    <div class="pay-admin-grid">
+      <div><span>N° CNSS</span><strong>${emp.cnssNumber}</strong></div>
+      <div><span>N° IPRES</span><strong>${emp.ipresNumber}</strong></div>
+      <div><span>Personnes à charge</span><strong>${emp.dependents}</strong></div>
+      <div><span>Mode de paiement</span><strong>${emp.paymentMethod}</strong></div>
+      <div><span>CNSS patronale</span><strong>${fmt(pay.cnssEmployer)} FCFA</strong></div>
+      <div><span>IPRES patronale</span><strong>${fmt(pay.ipresEmployer)} FCFA</strong></div>
+    </div>
+
+    <div class="pay-employer-total">
+      <span>Coût employeur</span>
+      <strong>${fmt(pay.cost)} FCFA</strong>
+      <small>Brut + charges patronales</small>
+    </div>
+
+    <div class="doc-list">
+      <h4>Documents du dossier</h4>
+      ${docs.map((d) => `<div class="doc-item">
+        <span class="doc-icon"><svg class="icon"><use href="#i-shield"/></svg></span>
+        <div><strong>${d.type}</strong><span>${d.name} · ${d.date}</span></div>
+        <span class="doc-state">${d.status}</span>
+        <button class="icon-btn" type="button" data-demo-doc="${escapeHtml(d.name)}" title="Télécharger ${escapeHtml(d.name)}" aria-label="Télécharger ${escapeHtml(d.name)}"><svg class="icon"><use href="#i-download"/></svg></button>
+      </div>`).join('')}
+    </div>
+
+    <p class="pay-legal-note"><svg class="icon"><use href="#i-shield"/></svg> Simulation pédagogique : taux CNSS/IPRES indicatifs, plafond de 432 000 FCFA et barème IR simplifié — hypothèses de démonstration. À valider avec un expert-comptable avant usage réel.</p>`;
+}
+
+function renderEmployeeModal(emp) {
+  const body = $('#employee-modal-body');
+  if (!body) return;
+  const content = state.employeeTab === 'absences'
+    ? employeeAbsences(emp)
+    : state.employeeTab === 'pay'
+      ? employeePay(emp)
+      : employeeOverview(emp);
+
+  body.innerHTML = `
+    ${employeeHeader(emp)}
+    ${employeeTabs(emp)}
+    <div class="emp-tab-panel">${content}</div>
     <div class="modal-actions">
       <button class="btn btn-light" data-close-modal>Fermer</button>
+      <button class="btn btn-light" type="button" data-payslip="${emp.id}"><svg class="icon"><use href="#i-wallet"/></svg> Bulletin</button>
       <button class="btn btn-terra" data-open-app="kiosk">Tester sur le kiosque <svg class="icon"><use href="#i-arrow-right"/></svg></button>
     </div>`;
 
-  openModal('modal-employee');
+  $$('#employee-modal-body [data-emp-tab]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.employeeTab = btn.dataset.empTab;
+      renderEmployeeModal(emp);
+      const dialog = body.closest('.modal-dialog');
+      if (dialog) dialog.scrollTop = 0;
+    });
+  });
 
   $('#employee-modal-body [data-save-correction]')?.addEventListener('click', () => {
     const input = $('#correction-time');
     if (!input || !input.value) return;
+    const absence = todayAbsence(emp);
+    if (absence) {
+      absence.status = 'resolved';
+      absence.resolvedAt = input.value;
+      absence.resolvedNote = `Arrivée corrigée à ${input.value}`;
+    }
     emp.checkIn = input.value;
     emp.checkOut = null;
     const mins = timeToMin(input.value) - SHIFT_START_MIN;
     emp.status = mins > LATE_TOLERANCE ? 'late' : 'present';
     addEvent(emp, 'correction');
-    closeModals();
     renderAll();
+    renderEmployeeModal(emp);
     toast(`Pointage de ${emp.name} corrigé à ${input.value}. Correction tracée.`, 'success');
   });
+}
+
+function openEmployee(id, tab = 'overview') {
+  const emp = employeeById(id);
+  if (!emp) return;
+  state.employeeCurrent = id;
+  state.employeeTab = ['overview', 'absences', 'pay'].includes(tab) ? tab : 'overview';
+  renderEmployeeModal(emp);
+  openModal('modal-employee');
+}
+
+function openAbsenceForm(id) {
+  const emp = employeeById(id);
+  if (!emp) return;
+  state.absenceEmp = id;
+  const current = todayAbsence(emp);
+  setText('absence-employee', `${emp.name} · ${emp.site}`);
+  const type = $('#absence-type');
+  if (type) type.value = current?.type || 'Maladie';
+  const date = $('#absence-date');
+  if (date) date.value = current?.date || dayKey(0);
+  const reference = $('#absence-reference');
+  if (reference) reference.value = current?.document || '';
+  const reason = $('#absence-reason');
+  if (reason) reason.value = current?.reason || '';
+  const file = $('#absence-file');
+  if (file) file.value = '';
+  openModal('modal-absence');
+  setTimeout(() => type?.focus(), 120);
+}
+
+function submitAbsenceForm(event) {
+  event.preventDefault();
+  const emp = employeeById(state.absenceEmp);
+  if (!emp) return;
+  const type = String($('#absence-type')?.value || 'Autre');
+  const date = String($('#absence-date')?.value || dayKey(0));
+  const reference = String($('#absence-reference')?.value || '').trim();
+  const reason = String($('#absence-reason')?.value || '').trim();
+  const fileName = $('#absence-file')?.files?.[0]?.name || '';
+  const document = fileName || reference || 'justificatif-demo.pdf';
+  const existing = (emp.absences || []).find((a) => a.date === date);
+
+  if (existing) {
+    Object.assign(existing, {
+      type,
+      status: 'justified',
+      reason: reason || existing.reason,
+      document,
+      submittedAt: formatTime(demoNow()),
+      reviewedBy: company.manager
+    });
+  } else {
+    emp.absences = [{
+      id: `abs-${emp.id}-${Date.now()}`,
+      date,
+      type,
+      status: 'justified',
+      reason: reason || 'Justificatif enregistré par la direction.',
+      document,
+      submittedAt: formatTime(demoNow()),
+      reviewedBy: company.manager
+    }, ...(emp.absences || [])];
+  }
+
+  logAudit(`Justificatif d'absence enregistré pour ${emp.name} (${type}).`, 'correction', emp.site);
+  renderAll();
+  closeModals();
+  toast(`Justificatif de ${emp.name} enregistré. ${date === dayKey(0) ? 'La retenue d’absence est annulée.' : ''}`, 'success');
+  if (state.employeeCurrent === emp.id) openEmployee(emp.id, 'absences');
+}
+
+function payslipRow(label, base, rate, amount, cls = '') {
+  return `<tr class="${cls}">
+    <td>${label}</td>
+    <td class="num">${base}</td>
+    <td class="num">${rate}</td>
+    <td class="num">${amount}</td>
+  </tr>`;
+}
+
+function openPayslip(id) {
+  const emp = employeeById(id);
+  if (!emp) return;
+  const pay = payrollParts(emp);
+  const body = $('#payslip-body');
+  if (!body) return;
+  const absence = todayAbsence(emp);
+
+  body.innerHTML = `<div class="payslip">
+    <header class="payslip-head">
+      <div class="payslip-brand-block">
+        <span class="payslip-logo">wakhtu<span>.</span></span>
+        <strong>${escapeHtml(company.name)}</strong>
+        <span>${escapeHtml(company.sector)} · Dakar, Sénégal</span>
+      </div>
+      <div class="payslip-title">
+        <span>Bulletin de paie simplifié</span>
+        <strong>Décembre 2026</strong>
+        <small>Simulation · ${escapeHtml(company.manager)}</small>
+      </div>
+    </header>
+
+    <div class="payslip-person">
+      <div class="payslip-person-main">
+        ${avatarMarkup(emp, 'payslip-avatar')}
+        <div><strong>${escapeHtml(emp.name)}</strong><span>${escapeHtml(emp.role)} · ${escapeHtml(emp.site)}</span></div>
+      </div>
+      <div><span>Contrat</span><strong>${escapeHtml(contractLine(emp))}</strong></div>
+      <div><span>N° CNSS</span><strong>${emp.cnssNumber}</strong></div>
+      <div><span>N° IPRES</span><strong>${emp.ipresNumber}</strong></div>
+      <div><span>Personnes à charge</span><strong>${emp.dependents}</strong></div>
+      <div><span>Mode de paiement</span><strong>${emp.paymentMethod}</strong></div>
+    </div>
+
+    <div class="payslip-table-wrap">
+    <table class="payslip-table">
+      <thead><tr><th>Éléments</th><th class="num">Base</th><th class="num">Taux</th><th class="num">Montant</th></tr></thead>
+      <tbody>
+        <tr class="section"><td colspan="4">Gains</td></tr>
+        ${payslipRow('Salaire de base', `${fmt(pay.base)}`, '—', `${fmt(pay.base)} FCFA`)}
+        ${pay.absence ? payslipRow('Retenue absence non justifiée', `${fmt(pay.absence)}`, '1/30', `− ${fmt(pay.absence)} FCFA`, 'deduction') : ''}
+        ${payslipRow(`Heures supplémentaires (${fmtHours(emp.otWeek * 4)})`, `${fmt(pay.ot)}`, 'CCNI 2019', `${fmt(pay.ot)} FCFA`)}
+        ${payslipRow('Total brut', '', '', `${fmt(pay.gross)} FCFA`, 'total')}
+
+        <tr class="section"><td colspan="4">Retenues salariales</td></tr>
+        ${pay.exempt
+          ? payslipRow('Stage / prestation', '', '', 'Non soumis', 'muted')
+          : payslipRow('CNSS · part salariale', `${fmt(pay.capped)}`, '5,6 %', `− ${fmt(pay.cnssEmployee)} FCFA`)}
+        ${pay.exempt ? '' : payslipRow('IPRES · part salariale', `${fmt(pay.capped)}`, '5,6 %', `− ${fmt(pay.ipresEmployee)} FCFA`)}
+        ${pay.exempt ? '' : payslipRow('Impôt sur le revenu', `${fmt(pay.taxable)}`, 'barème simplifié', `− ${fmt(pay.ir)} FCFA`)}
+        ${payslipRow('Net à payer', '', '', `${fmt(pay.net)} FCFA`, 'net')}
+
+        <tr class="section"><td colspan="4">Charges patronales</td></tr>
+        ${pay.exempt
+          ? payslipRow('Charges patronales', '', '', 'Non applicables', 'muted')
+          : payslipRow('CNSS · part patronale', `${fmt(pay.capped)}`, '10,8 %', `${fmt(pay.cnssEmployer)} FCFA`)}
+        ${pay.exempt ? '' : payslipRow('IPRES · part patronale', `${fmt(pay.capped)}`, '2,8 %', `${fmt(pay.ipresEmployer)} FCFA`)}
+        ${payslipRow('Coût employeur', '', '', `${fmt(pay.cost)} FCFA`, 'employer')}
+      </tbody>
+    </table>
+    </div>
+
+    <div class="payslip-foot">
+      <div>
+        <strong>${absence ? `Absence du jour : ${escapeHtml(absence.type)} · ${absenceMeta(absence.status).label}` : 'Aucune absence signalée aujourd’hui'}</strong>
+        <span>Congés : ${emp.leaveBalance} jours restants · ${emp.leaveTaken}/${emp.leaveAcquired} pris</span>
+      </div>
+      <p>Document de démonstration. Taux CNSS/IPRES indicatifs et barème IR simplifiés : hypothèses pédagogiques à valider avec un expert-comptable avant toute paie réelle.</p>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn btn-light" data-close-modal>Fermer</button>
+      <button class="btn btn-dark" type="button" data-export-payslip="${emp.id}"><svg class="icon"><use href="#i-download"/></svg> Exporter le bulletin</button>
+    </div>
+  </div>`;
+
+  openModal('modal-payslip');
+}
+
+function exportPayslip(emp) {
+  const pay = payrollParts(emp);
+  const rows = [
+    ['Bulletin de paie simplifié', company.name],
+    ['Période', 'Décembre 2026'],
+    ['Salarié', emp.name],
+    ['Poste', emp.role],
+    ['Site', emp.site],
+    ['N° CNSS', emp.cnssNumber],
+    ['N° IPRES', emp.ipresNumber],
+    [],
+    ['Élément', 'Base', 'Taux', 'Montant FCFA'],
+    ['Salaire de base', Math.round(pay.base), '', Math.round(pay.base)],
+    ['Retenue absence', Math.round(pay.absence), '', -Math.round(pay.absence)],
+    ['Heures sup', Math.round(pay.ot), 'CCNI 2019', Math.round(pay.ot)],
+    ['Total brut', '', '', Math.round(pay.gross)],
+    ['CNSS salarié', Math.round(pay.capped), '5,6 %', -Math.round(pay.cnssEmployee)],
+    ['IPRES salarié', Math.round(pay.capped), '5,6 %', -Math.round(pay.ipresEmployee)],
+    ['Impôt sur le revenu', Math.round(pay.taxable), 'barème', -Math.round(pay.ir)],
+    ['Net à payer', '', '', Math.round(pay.net)],
+    ['CNSS patronale', Math.round(pay.capped), '10,8 %', Math.round(pay.cnssEmployer)],
+    ['IPRES patronale', Math.round(pay.capped), '2,8 %', Math.round(pay.ipresEmployer)],
+    ['Coût employeur', '', '', Math.round(pay.cost)],
+    [],
+    ['Document de démonstration', 'Taux et barème simplifiés']
+  ];
+  downloadCsv(`wakhtu-bulletin-${emp.id}-${fileDate()}.csv`, rows);
+  toast(`Bulletin de ${emp.name} exporté.`, 'success');
+}
+
+function downloadDemoDoc(name) {
+  logAudit(`Document de démonstration consulté : ${name}.`, 'info');
+  toast(`« ${name} » est un document de démonstration. Aucun fichier réel n’est stocké.`, 'info');
+}
+
+/* --------------------------------------------------------------------------
+   12b. Démonstration guidée — visite, scénarios, mode 5 minutes
+   -------------------------------------------------------------------------- */
+
+const TOUR_STEPS = [
+  {
+    panel: 'dashboard', target: '.kpi-grid', duration: '40 s',
+    title: 'La vue consolidée',
+    text: 'Présence, retards, absences et heures sup sur un seul écran. Tous les chiffres viennent des mêmes données.'
+  },
+  {
+    panel: 'dashboard', target: '#alerts-list', duration: '35 s',
+    title: 'Des priorités actionnables',
+    text: 'Chaque alerte ouvre directement la bonne action : filtrer les retards, justifier une absence, préparer la paie ou synchroniser un kiosque.'
+  },
+  {
+    panel: 'kiosk', target: '#kiosk-flow', duration: '50 s',
+    title: 'Le kiosque en 2 secondes',
+    text: 'Code à 4 chiffres, photo de preuve, heure de Dakar. Le salarié ne voit ni les salaires, ni les autres sites, ni les rapports.'
+  },
+  {
+    panel: 'team', target: '#team-tbody tr', duration: '50 s',
+    title: 'Un dossier salarié complet',
+    text: 'Contrat, absences, justificatifs, congés, CNSS, IPRES et documents : tout est au même endroit, avec une trace de chaque correction.'
+  },
+  {
+    panel: 'payroll', target: '.pay-social', duration: '50 s',
+    title: 'Du brut au net',
+    text: 'CNSS, IPRES et impôt sur le revenu sont estimés, puis résumés dans un bulletin simplifié. Le net à payer et le coût employeur sont visibles.'
+  },
+  {
+    panel: 'reports', target: '#report-kpis', duration: '40 s',
+    title: 'La preuve, pas l’intuition',
+    text: 'Présence, ponctualité, heures sup par site et journal d’audit. Une lecture simple pour décider et pour répondre à un contrôle.'
+  },
+  {
+    panel: 'settings', target: '#settings-identity-form', duration: '35 s',
+    title: 'Votre entreprise, votre Wakhtu',
+    text: 'Nom, sites, budget d’heures sup et code direction. La personnalisation reste sur cet appareil et s’applique partout.'
+  }
+];
+
+function updateTourTimer() {
+  const timer = $('#tour-timer');
+  if (!timer) return;
+  if (state.tour.mode !== 'presentation') {
+    timer.textContent = '';
+    return;
+  }
+  const seconds = Math.max(0, state.tour.remaining);
+  timer.textContent = `${Math.floor(seconds / 60)}:${pad(seconds % 60)}`;
+}
+
+function placeTourBox(target) {
+  if (!state.tour.active) return;
+  const spot = $('#tour-spotlight');
+  const card = $('#tour-card');
+  if (!spot || !card) return;
+  const margin = 16;
+  const pad = 7;
+  const rect = target ? target.getBoundingClientRect() : null;
+
+  if (!rect || rect.width < 4 || rect.height < 4) {
+    spot.style.display = 'none';
+    const cardRect = card.getBoundingClientRect();
+    card.style.left = `${Math.max(margin, (window.innerWidth - cardRect.width) / 2)}px`;
+    card.style.top = `${Math.max(margin, (window.innerHeight - cardRect.height) / 2)}px`;
+    return;
+  }
+
+  spot.style.display = 'block';
+  spot.style.left = `${Math.max(8, rect.left - pad)}px`;
+  spot.style.top = `${Math.max(8, rect.top - pad)}px`;
+  spot.style.width = `${Math.min(window.innerWidth - 16, rect.width + pad * 2)}px`;
+  spot.style.height = `${Math.min(window.innerHeight - 16, rect.height + pad * 2)}px`;
+
+  const cardRect = card.getBoundingClientRect();
+  let left = rect.left + rect.width / 2 - cardRect.width / 2;
+  left = Math.max(margin, Math.min(window.innerWidth - cardRect.width - margin, left));
+  let top = rect.bottom + 18;
+  if (top + cardRect.height > window.innerHeight - margin) {
+    const above = rect.top - cardRect.height - 18;
+    top = above >= margin ? above : Math.max(margin, window.innerHeight - cardRect.height - margin);
+  }
+  if (top < margin) top = margin;
+  card.style.left = `${left}px`;
+  card.style.top = `${top}px`;
+}
+
+function placeTour() {
+  if (!state.tour.active) return;
+  const step = TOUR_STEPS[state.tour.index];
+  const target = step?.target ? document.querySelector(step.target) : null;
+  if (target) target.scrollIntoView({ block: 'center', inline: 'nearest', behavior: 'auto' });
+  setTimeout(() => placeTourBox(target), 60);
+}
+
+function renderTourStep() {
+  if (!state.tour.active) return;
+  const step = TOUR_STEPS[state.tour.index];
+  if (!step) { endTour(true); return; }
+  if (step.panel) {
+    setPanel(step.panel);
+    setHash(`#demo/${step.panel}`);
+  }
+  const kicker = $('#tour-kicker');
+  if (kicker) {
+    const mode = state.tour.mode === 'presentation' ? 'Présentation' : 'Visite guidée';
+    kicker.textContent = `${mode} · ${state.tour.index + 1}/${TOUR_STEPS.length}${step.duration ? ` · ${step.duration}` : ''}`;
+  }
+  setText('tour-title', step.title);
+  setText('tour-text', step.text);
+  const progress = $('#tour-progress-bar');
+  if (progress) progress.style.width = `${Math.round(((state.tour.index + 1) / TOUR_STEPS.length) * 100)}%`;
+  const prev = $('#btn-tour-prev');
+  if (prev) prev.disabled = state.tour.index === 0;
+  const next = $('#btn-tour-next');
+  if (next) next.textContent = state.tour.index === TOUR_STEPS.length - 1 ? 'Terminer' : 'Suivant';
+  updateTourTimer();
+  setTimeout(placeTour, 40);
+}
+
+function startTour(mode = 'tour') {
+  if (state.role !== 'manager') {
+    openManagerAccess('dashboard');
+    toast('Ouvrez d’abord l’espace direction pour lancer la visite.', 'info');
+    return;
+  }
+  closeModals();
+  state.tour.active = true;
+  state.tour.index = 0;
+  state.tour.mode = mode;
+  state.tour.remaining = mode === 'presentation' ? 300 : 0;
+  const root = $('#tour-root');
+  if (root) root.hidden = false;
+  clearInterval(state.tourTimer);
+  state.tourTimer = null;
+  if (mode === 'presentation') {
+    state.tourTimer = setInterval(() => {
+      state.tour.remaining -= 1;
+      updateTourTimer();
+      if (state.tour.remaining <= 0) {
+        clearInterval(state.tourTimer);
+        state.tourTimer = null;
+        endTour(true);
+        toast('Les 5 minutes sont écoulées. Vous pouvez relancer la présentation.', 'info');
+      }
+    }, 1000);
+  }
+  renderTourStep();
+  toast(mode === 'presentation' ? 'Présentation 5 minutes lancée. Suivez les 7 étapes.' : 'Visite guidée lancée. Suivez les 7 étapes.', 'info');
+}
+
+function endTour(silent = false) {
+  state.tour.active = false;
+  clearInterval(state.tourTimer);
+  state.tourTimer = null;
+  const root = $('#tour-root');
+  if (root) root.hidden = true;
+  if (!silent) toast('Visite terminée. Vous pouvez continuer librement.', 'info');
+}
+
+function tourNext() {
+  if (!state.tour.active) return;
+  if (state.tour.index >= TOUR_STEPS.length - 1) { endTour(); return; }
+  state.tour.index += 1;
+  renderTourStep();
+}
+
+function tourPrev() {
+  if (!state.tour.active || state.tour.index <= 0) return;
+  state.tour.index -= 1;
+  renderTourStep();
+}
+
+function runScenario(name) {
+  if (state.role !== 'manager') return;
+  if (name === 'retard') {
+    state.site = 'all';
+    renderSiteSelect();
+    setPanel('kiosk');
+    setHash('#demo/kiosk');
+    state.kioskInput = '7913';
+    renderKiosk();
+    toast('Khady Faye : code 7913 chargé. Appuyez sur OK pour enregistrer son arrivée à 08:32.', 'info');
+    return;
+  }
+  if (name === 'absence') {
+    setPanel('team');
+    setHash('#demo/team');
+    state.teamFilter = 'unjustified';
+    $$('.filter').forEach((f) => f.classList.toggle('active', f.dataset.filter === 'unjustified'));
+    renderTeam();
+    openEmployee('samba-gaye', 'absences');
+    toast('Dossier de Samba Gaye ouvert. Enregistrez son justificatif pour annuler la retenue.', 'info');
+    return;
+  }
+  if (name === 'paie') {
+    setPanel('payroll');
+    setHash('#demo/payroll');
+    setTimeout(() => openPayslip('awa-diop'), 260);
+    toast('Bulletin d’Awa Diop ouvert : brut, CNSS, IPRES, IR et net à payer.', 'info');
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2478,10 +3227,15 @@ function fileDate() {
 
 function exportDay() {
   const rows = [
-    ['Employé', 'Poste', 'Site', 'Statut', 'Arrivée', 'Départ', 'Retard (min)', 'HS semaine (h)']
+    ['Employé', 'Poste', 'Site', 'Statut', 'Arrivée', 'Départ', 'Retard (min)', 'HS semaine (h)', 'Absence du jour', 'Justificatif']
   ];
   siteFiltered().forEach((e) => {
-    rows.push([e.name, e.role, e.site, statusLabel(e.status), e.checkIn || '', e.checkOut || '', lateMinutes(e), String(e.otWeek).replace('.', ',')]);
+    const absence = todayAbsence(e);
+    const absenceLabel = absence ? `${absence.type} · ${absenceMeta(absence.status).label}` : '';
+    rows.push([
+      e.name, e.role, e.site, statusLabel(e.status), e.checkIn || '', e.checkOut || '', lateMinutes(e),
+      String(e.otWeek).replace('.', ','), absenceLabel, absence?.document || ''
+    ]);
   });
   downloadCsv(`wakhtu-pointage-${fileDate()}.csv`, rows);
   toast(`Pointage du jour exporté (${siteFiltered().length} employés).`, 'success');
@@ -2489,21 +3243,27 @@ function exportDay() {
 
 function exportPayroll() {
   const rows = [
-    ['Employé', 'Poste', 'Site', 'Contrat', 'Salaire base (FCFA)', 'Taux horaire', 'HS semaine', 'HS mois', 'Coût HS mois', 'Total estimé']
+    ['Employé', 'Poste', 'Site', 'Contrat', 'Salaire base', 'HS mois', 'Coût HS', 'Retenue absence', 'Brut', 'CNSS salarié', 'IPRES salarié', 'IR', 'Net à payer', 'CNSS patronale', 'IPRES patronale', 'Coût employeur']
   ];
-  let total = 0;
+  let totalNet = 0;
+  let totalCost = 0;
   const people = siteFiltered();
   people.forEach((e) => {
-    const rate = hourlyRate(e);
-    const cost = monthlyOtCost(e);
-    total += e.salary + cost;
-    rows.push([e.name, e.role, e.site, e.contract, Math.round(e.salary), Math.round(rate), String(e.otWeek).replace('.', ','), String(e.otWeek * 4).replace('.', ','), Math.round(cost), Math.round(e.salary + cost)]);
+    const pay = payrollParts(e);
+    totalNet += pay.net;
+    totalCost += pay.cost;
+    rows.push([
+      e.name, e.role, e.site, e.contract, Math.round(pay.base), String(e.otWeek * 4).replace('.', ','),
+      Math.round(pay.ot), Math.round(pay.absence), Math.round(pay.gross), Math.round(pay.cnssEmployee),
+      Math.round(pay.ipresEmployee), Math.round(pay.ir), Math.round(pay.net), Math.round(pay.cnssEmployer),
+      Math.round(pay.ipresEmployer), Math.round(pay.cost)
+    ]);
   });
-  rows.push(['TOTAL', '', '', '', '', '', '', '', '', Math.round(total)]);
+  rows.push(['TOTAL', '', '', '', '', '', '', '', '', '', '', '', Math.round(totalNet), '', '', Math.round(totalCost)]);
   const siteSlug = state.site.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const suffix = state.site === 'all' ? '' : `-${siteSlug}`;
   downloadCsv(`wakhtu-prepaie-decembre-2026${suffix}.csv`, rows);
-  toast(`Pré-paie exportée (${people.length} employés). Fichier compatible Excel / Sage.`, 'success');
+  toast(`Pré-paie exportée (${people.length} employés). Net à payer : ${fmt(totalNet)} FCFA.`, 'success');
 }
 
 /* --------------------------------------------------------------------------
@@ -2603,12 +3363,39 @@ function bindEvents() {
       const action = alert.dataset.alertAction;
       if (action === 'sync') { syncKiosks(); return; }
       if (action === 'payroll') { setPanel('payroll'); setHash('#demo/payroll'); return; }
-      if (action === 'team-late' || action === 'team-absent') {
-        state.teamFilter = action === 'team-late' ? 'late' : 'absent';
+      if (action === 'team-late' || action === 'team-absent' || action === 'team-unjustified') {
+        state.teamFilter = action === 'team-late' ? 'late' : action === 'team-absent' ? 'absent' : 'unjustified';
         setPanel('team');
         setHash('#demo/team');
         return;
       }
+    }
+    const justify = e.target.closest('[data-justify-absence]');
+    if (justify) {
+      e.preventDefault();
+      const id = justify.dataset.justifyAbsence;
+      closeModals();
+      openAbsenceForm(id);
+      return;
+    }
+    const payslip = e.target.closest('[data-payslip]');
+    if (payslip) {
+      e.preventDefault();
+      openPayslip(payslip.dataset.payslip);
+      return;
+    }
+    const exportSlip = e.target.closest('[data-export-payslip]');
+    if (exportSlip) {
+      e.preventDefault();
+      const emp = employeeById(exportSlip.dataset.exportPayslip);
+      if (emp) exportPayslip(emp);
+      return;
+    }
+    const demoDoc = e.target.closest('[data-demo-doc]');
+    if (demoDoc) {
+      e.preventDefault();
+      downloadDemoDoc(demoDoc.dataset.demoDoc);
+      return;
     }
     const open = e.target.closest('[data-open-app]');
     if (open) {
@@ -2735,6 +3522,24 @@ function bindEvents() {
 
   $('#btn-reset-demo')?.addEventListener('click', resetDemo);
   $('#btn-settings-reset')?.addEventListener('click', resetDemo);
+
+  $('#btn-tour')?.addEventListener('click', () => startTour('tour'));
+  $('#btn-presentation')?.addEventListener('click', () => startTour('presentation'));
+  $('#btn-tour-next')?.addEventListener('click', tourNext);
+  $('#btn-tour-prev')?.addEventListener('click', tourPrev);
+  $('#btn-tour-skip')?.addEventListener('click', () => endTour());
+  $$('[data-scenario]').forEach((btn) => {
+    btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+  });
+  window.addEventListener('resize', () => placeTour());
+  window.addEventListener('scroll', () => placeTour(), true);
+
+  document.addEventListener('keydown', (e) => {
+    if (!state.tour.active) return;
+    if (e.key === 'Escape') { endTour(); return; }
+    if (e.key === 'ArrowRight') tourNext();
+    if (e.key === 'ArrowLeft') tourPrev();
+  });
 
   $('#keypad')?.addEventListener('click', (e) => {
     const btn = e.target.closest('button[data-key]');
@@ -2931,9 +3736,17 @@ function bindEvents() {
   });
 
   $('#payroll-tbody')?.addEventListener('click', (e) => {
+    const slip = e.target.closest('[data-payslip]');
+    if (slip) {
+      e.stopPropagation();
+      openPayslip(slip.dataset.payslip);
+      return;
+    }
     const row = e.target.closest('tr[data-employee]');
     if (row) openEmployee(row.dataset.employee);
   });
+
+  $('#absence-form')?.addEventListener('submit', submitAbsenceForm);
 
   $('#sites-tbody')?.addEventListener('click', (e) => {
     const row = e.target.closest('tr[data-site-row]');
